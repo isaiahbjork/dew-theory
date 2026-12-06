@@ -215,9 +215,22 @@ def step_menus():
             print("menu", handle, r["menuCreate"]["userErrors"] or "created")
 
 
+def gift_eligible_collection():
+    """Smart collection of everything except the gift: what counts toward the free mini."""
+    have = {c["handle"]: c["id"] for c in gql('{ collections(first:50){ nodes { id handle } } }')["collections"]["nodes"]}
+    if "gift-eligible" in have:
+        return have["gift-eligible"]
+    r = gql("""mutation($c: CollectionInput!){ collectionCreate(input:$c){ collection { id } userErrors { field message } } }""",
+            {"c": {"title": "Counts toward the free mini", "handle": "gift-eligible",
+                   "descriptionHtml": "<p>Every product except the gift itself. Not published; used by the gift discount.</p>",
+                   "ruleSet": {"appliedDisjunctively": False, "rules": [
+                       {"column": "TYPE", "relation": "NOT_EQUALS", "condition": "Gift"}]}}}, mutate=True)
+    return r["collectionCreate"]["collection"]["id"]
+
+
 def step_discounts():
     have = {n["discount"]["title"] for n in
-            gql('{ discountNodes(first:50){ nodes { discount { ... on DiscountAutomaticBasic { title } ... on DiscountCodeBasic { title } } } } }')
+            gql('{ discountNodes(first:50){ nodes { discount { ... on DiscountAutomaticBasic { title } ... on DiscountCodeBasic { title } ... on DiscountAutomaticBxgy { title } } } } }')
             ["discountNodes"]["nodes"] if n.get("discount")}
     gift = gql('query{ productByHandle(handle:"overnight-mask-mini"){ id } }')["productByHandle"]["id"]
     start = "2026-12-01T00:00:00Z"
@@ -226,11 +239,17 @@ def step_discounts():
         automaticDiscountNode { id } userErrors { field message } } }"""
     code = """mutation($d: DiscountCodeBasicInput!){ discountCodeBasicCreate(basicCodeDiscount:$d){
         codeDiscountNode { id } userErrors { field message } } }"""
+    bxgy = """mutation($d: DiscountAutomaticBxgyInput!){ discountAutomaticBxgyCreate(automaticBxgyDiscount:$d){
+        automaticDiscountNode { id } userErrors { field message } } }"""
+    # The gift is Buy X Get Y: an "amount off products" discount measures its minimum against the discounted
+    # product alone (a $14 mini never reaches $90), so the threshold sits on what the customer buys.
+    elig = gift_eligible_collection()
     jobs = [
-        ("Free Overnight Mask Mini", auto, {
-            "title": "Free Overnight Mask Mini", "startsAt": start, "combinesWith": comb,
-            "minimumRequirement": {"subtotal": {"greaterThanOrEqualToSubtotal": "90.00"}},
-            "customerGets": {"value": {"percentage": 1.0}, "items": {"products": {"productsToAdd": [gift]}}}}),
+        ("Free Overnight Mask Mini", bxgy, {
+            "title": "Free Overnight Mask Mini", "startsAt": start, "combinesWith": comb, "usesPerOrderLimit": "1",
+            "customerBuys": {"value": {"amount": "90.00"}, "items": {"collections": {"add": [elig]}}},
+            "customerGets": {"value": {"discountOnQuantity": {"quantity": "1", "effect": {"percentage": 1.0}}},
+                             "items": {"products": {"productsToAdd": [gift]}}}}),
         ("15% off orders over $150", auto, {
             "title": "15% off orders over $150", "startsAt": start,
             "combinesWith": {"orderDiscounts": False, "productDiscounts": True, "shippingDiscounts": True},
@@ -247,7 +266,7 @@ def step_discounts():
             print("discount", title, "exists")
             continue
         r = gql(m, {"d": d}, mutate=True)
-        key = "discountAutomaticBasicCreate" if m is auto else "discountCodeBasicCreate"
+        key = {id(auto): "discountAutomaticBasicCreate", id(bxgy): "discountAutomaticBxgyCreate", id(code): "discountCodeBasicCreate"}[id(m)]
         print("discount", title, r[key]["userErrors"] or "ok")
 
 
