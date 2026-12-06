@@ -1,29 +1,44 @@
 {%- comment -%}
-  Reviews with skin-type / concern filters, photo reviews, the repurchase stat and
-  brand replies to critical reviews. Blocks are reviews; swap for a reviews app's
-  block if the store uses Judge.me / Okendo (both expose app blocks).
+  Reviews with skin-type / concern filters, photo reviews and brand replies to critical reviews.
+  The score comes from the reviews.rating / reviews.rating_count metafields a reviews app writes (this page's product,
+  or the product picked here); the star split and repurchase stat show only when filled in from real data. Blocks
+  are hand-picked reviews, and a Judge.me / Okendo app block can sit under them. Nothing renders at zero.
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
-  assign total = s.d5 | plus: s.d4 | plus: s.d3 | plus: s.d2 | plus: s.d1
-  if total == 0
-    assign total = 1
+  assign rated = product
+  if s.product != blank
+    assign rated = s.product
   endif
+  assign rating = rated.metafields.reviews.rating.value
+  assign rating_count = rated.metafields.reviews.rating_count.value | default: 0
+  assign has_score = false
+  if rating != blank and rating_count > 0
+    assign has_score = true
+  endif
+  assign total = s.d5 | plus: s.d4 | plus: s.d3 | plus: s.d2 | plus: s.d1
 -%}
+{%- if has_score or section.blocks.size > 0 -%}
 <section id="reviews" class="reviews section" aria-labelledby="rev-title-{{ section.id }}" data-reviews-root>
   <div class="container reviews__grid">
     <aside class="reviews__summary">
       <p class="eyebrow">{{ s.eyebrow | escape }}</p>
-      <h2 id="rev-title-{{ section.id }}" class="h2"><span class="big">{{ s.rating }}</span> {{ 'general.from' | t }} {{ s.count }}</h2>
+      {%- if has_score -%}
+        <h2 id="rev-title-{{ section.id }}" class="h2"><span class="big">{{ rating.rating | round: 1 }}</span> {{ 'general.from' | t }} {{ 'reviews.count' | t: count: rating_count }}</h2>
+      {%- else -%}
+        <h2 id="rev-title-{{ section.id }}" class="h2">{{ s.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if total > 0 -%}
       <div class="dist">
         {%- for n in (1..5) reversed -%}
           {%- assign key = 'd' | append: n -%}
-          {%- assign v = s[key] -%}
+          {%- assign v = s[key] | default: 0 -%}
           <div class="dist__row"><span>{{ n }} star</span><span class="dist__bar"><span style="width: {{ v | times: 100.0 | divided_by: total }}%"></span></span><span>{{ v }}</span></div>
         {%- endfor -%}
       </div>
-      <p class="repurchase"><strong>{{ s.repurchase }}%</strong> {{ 'reviews.would_buy_again' | t }}</p>
-      <p class="fine">{{ s.fine | escape }}</p>
+      {%- endif -%}
+      {%- if s.repurchase > 0 -%}<p class="repurchase"><strong>{{ s.repurchase }}%</strong> {{ 'reviews.would_buy_again' | t }}</p>{%- endif -%}
+      {%- if s.fine != blank -%}<p class="fine">{{ s.fine | escape }}</p>{%- endif -%}
     </aside>
     <div class="reviews__main">
       <div class="filters" role="group" aria-label="{{ 'reviews.filter' | t }}">
@@ -42,9 +57,10 @@
       <p class="reviews__count muted" aria-live="polite" data-rev-count></p>
       <ul class="review-list" role="list">
         {%- for block in section.blocks -%}
+          {%- if block.type == '@app' -%}{%- continue -%}{%- endif -%}
           {%- assign r = block.settings -%}
           <li class="review" data-type="{{ r.skin_type }}" data-concern="{{ r.concern }}" data-photo="{% if r.photo != blank or r.has_photo %}true{% else %}false{% endif %}" {{ block.shopify_attributes }}>
-            <div class="review__top">{% render 'stars', rating: r.rating %}<span class="review__who"><strong>{{ r.name | escape }}</strong> · {{ r.age }} · {{ 'reviews.verified' | t }} · {{ r.date }}</span></div>
+            <div class="review__top">{% render 'stars', rating: r.rating %}<span class="review__who"><strong>{{ r.name | escape }}</strong> · {{ r.age }}{% if r.verified %} · {{ 'reviews.verified' | t }}{% endif %} · {{ r.date }}</span></div>
             <h3 class="review__title">{{ r.title | escape }}</h3>
             <p>{{ r.body | escape }}</p>
             {%- if r.photo != blank -%}
@@ -60,27 +76,32 @@
         <li class="empty" data-rev-empty hidden><p class="h4">{{ 'reviews.empty' | t }}</p></li>
       </ul>
       <button class="btn btn--ghost more-reviews" type="button" data-more-reviews hidden></button>
+      {%- for block in section.blocks -%}
+        {%- if block.type == '@app' -%}<div class="reviews__app" {{ block.shopify_attributes }}>{% render block %}</div>{%- endif -%}
+      {%- endfor -%}
     </div>
   </div>
 </section>
+{%- endif -%}
 
 {% schema %}
 {
   "name": "Reviews",
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Reviews" },
-    { "type": "text", "id": "rating", "label": "Average rating", "default": "4.8" },
-    { "type": "text", "id": "count", "label": "Total reviews", "default": "3,912" },
-    { "type": "number", "id": "repurchase", "label": "Would buy again (%)", "default": 94 },
+    { "type": "text", "id": "heading", "label": "Heading without a score", "default": "What people say" },
+    { "type": "product", "id": "product", "label": "Score from", "info": "Average rating and count from this product's reviews.rating and reviews.rating_count metafields (product pages use their own product). Hidden until it has reviews." },
+    { "type": "number", "id": "repurchase", "label": "Would buy again (%)", "info": "From your reviews app's data. Leave empty to hide it." },
     { "type": "textarea", "id": "fine", "label": "Fine print" },
-    { "type": "header", "content": "Star distribution" },
-    { "type": "number", "id": "d5", "label": "5 star", "default": 3051 },
-    { "type": "number", "id": "d4", "label": "4 star", "default": 548 },
-    { "type": "number", "id": "d3", "label": "3 star", "default": 196 },
-    { "type": "number", "id": "d2", "label": "2 star", "default": 70 },
-    { "type": "number", "id": "d1", "label": "1 star", "default": 47 }
+    { "type": "header", "content": "Star distribution", "info": "Counts from your reviews app. Leave empty to hide the bars." },
+    { "type": "number", "id": "d5", "label": "5 star" },
+    { "type": "number", "id": "d4", "label": "4 star" },
+    { "type": "number", "id": "d3", "label": "3 star" },
+    { "type": "number", "id": "d2", "label": "2 star" },
+    { "type": "number", "id": "d1", "label": "1 star" }
   ],
   "blocks": [
+    { "type": "@app" },
     { "type": "review", "name": "Review", "settings": [
       { "type": "text", "id": "name", "label": "Name", "default": "Priya N." },
       { "type": "text", "id": "age", "label": "Age range", "default": "30–39" },
@@ -91,6 +112,7 @@
       { "type": "text", "id": "product_name", "label": "Product" },
       { "type": "range", "id": "rating", "label": "Rating", "min": 1, "max": 5, "step": 1, "default": 5 },
       { "type": "text", "id": "date", "label": "Date" },
+      { "type": "checkbox", "id": "verified", "label": "Verified buyer", "info": "Tick only when the order is on record.", "default": false },
       { "type": "text", "id": "title", "label": "Title" },
       { "type": "textarea", "id": "body", "label": "Review" },
       { "type": "image_picker", "id": "photo", "label": "Customer photo" },

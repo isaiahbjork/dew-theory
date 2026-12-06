@@ -252,15 +252,7 @@
       "type": "reviews",
       "settings": {
         "eyebrow": "Reviews",
-        "rating": "4.8",
-        "count": "3,912",
-        "repurchase": 94,
-        "fine": "Every review is from a verified order. We publish all of them, including the ones that sting, and we answer the critical ones.",
-        "d5": 3394,
-        "d4": 352,
-        "d3": 98,
-        "d2": 39,
-        "d1": 29
+        "fine": "We publish every review, including the ones that sting, and we answer the critical ones."
       },
       "blocks": {
         "review-1": {

@@ -34,7 +34,7 @@
     "reviews": {
       "type": "reviews",
       "settings": {
-        "fine": "Verified orders only. We answer every critical review."
+        "fine": "We answer every critical review."
       }
     }
   },

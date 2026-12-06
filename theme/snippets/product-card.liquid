@@ -6,10 +6,13 @@
 {%- endcomment -%}
 {%- liquid
   assign v = product.selected_or_first_available_variant
-  assign rating = product.metafields.reviews.rating.value.rating | default: product.metafields.dew.rating.value
-  assign count = product.metafields.reviews.rating_count.value | default: product.metafields.dew.review_count.value
+  comment
+    Stars come only from the reviews.rating / reviews.rating_count metafields a reviews app writes.
+  endcomment
+  assign rating = product.metafields.reviews.rating.value.rating | round: 1
+  assign count = product.metafields.reviews.rating_count.value | default: 0
   assign tag_badge = ''
-  if product.tags contains 'bestseller'
+  if settings.bestseller_tag != blank and product.tags contains settings.bestseller_tag
     assign tag_badge = 'products.badge_bestseller' | t
   elsif product.tags contains 'back-in-stock'
     assign tag_badge = 'products.badge_back' | t
