@@ -35,7 +35,7 @@ A hand-written Shopify Online Store 2.0 theme and storefront for a fragrance-fre
 | `theme/` | The Shopify theme: section groups, JSON templates, sections with schema blocks, `dew.*` product metafields, selling plans, `model_viewer_tag` for uploaded 3D models, and an AJAX cart drawer |
 | `site/` | The same storefront as a static Vite build with a localStorage cart, deployed to GitHub Pages. `site/src/js/offers.js` drives the upsells for both builds |
 | `site/tools/` | Theme assembly, the product CSV export, the hero label retouch, and end-to-end checks (live pages, accessibility, the money paths, upsells, exit intent) |
-| `tools/` | Store setup over the Admin API (`shopify_setup.py`) and the `gh-pages` deploy |
+| `tools/` | Store setup over the Admin API (`shopify_setup.py`), the pre-launch sample clean-up (`clear_sample_content.py`) and the `gh-pages` deploy |
 | `docs/shopify-store.md` | How the live store is set up |
 
 ## Stack
@@ -60,6 +60,17 @@ Lighthouse 12.8, mobile, on the live home page (measured 2026-12-06, median of t
 | 99 | 100 | 100 | 100 | 1.7 s | 40 ms | 0.001 |
 
 The LCP element is the hero's alpha WebP poster. The transparent video starts after it.
+
+## Before you launch
+
+This store is set up as a showcase, so it ships with sample reviews, ratings, badges and other sample proof, marked illustrative in the footer. One command clears them before a real store opens:
+
+```bash
+python3 tools/clear_sample_content.py                                          # dry run: lists everything it would remove
+python3 tools/clear_sample_content.py --push --store your-shop.myshopify.com   # clean the templates, clear the sample store data, push
+```
+
+It hides the sample reviews (the 4.8 / 3,912 score, the star split, "94% would buy again" and the cards) and the 28-day study section, blanks the hero's rating and study figure, and with `--store` deletes the sample `dew.rating`, `dew.review_count` and `dew.clinical` metafields and the `bestseller` tag. Don't re-run `site/tools/build-theme.mjs` over the cleaned templates; it writes the sample copy. `theme/` is left as it is: the cleaned copy goes to `build/theme-clean/`, and sections are hidden rather than deleted, so the store's own reviews app or real testimonials can take their place in the theme editor.
 
 ## Run locally
 
