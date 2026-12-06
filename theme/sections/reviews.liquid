@@ -2,7 +2,8 @@
   Reviews with skin-type / concern filters, photo reviews and brand replies to critical reviews.
   The score comes from the reviews.rating / reviews.rating_count metafields a reviews app writes (this page's product,
   or the product picked here); the star split and repurchase stat show only when filled in from real data. Blocks
-  are hand-picked reviews, and a Judge.me / Okendo app block can sit under them. Nothing renders at zero.
+  are reviews the merchant adds in the editor, and a Judge.me / Okendo app block can sit under them. With no score and
+  no blocks nothing renders, so a new store shows no reviews at all.
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
@@ -103,7 +104,7 @@
   "blocks": [
     { "type": "@app" },
     { "type": "review", "name": "Review", "settings": [
-      { "type": "text", "id": "name", "label": "Name", "default": "Priya N." },
+      { "type": "text", "id": "name", "label": "Name" },
       { "type": "text", "id": "age", "label": "Age range", "default": "30–39" },
       { "type": "select", "id": "skin_type", "label": "Skin type", "default": "Sensitive", "options": [
         { "value": "Dry", "label": "Dry" }, { "value": "Oily", "label": "Oily" }, { "value": "Combination", "label": "Combination" }, { "value": "Sensitive", "label": "Sensitive" } ] },

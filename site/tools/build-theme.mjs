@@ -15,7 +15,6 @@ const THEME = resolve(SITE, '../theme');
 const A = (p) => resolve(THEME, 'assets', p);
 const raw = JSON.parse(readFileSync(resolve(SITE, 'src/data/products.json'), 'utf8'));
 const products = raw.data.products.edges.map(({ node }) => ({ ...node, ...node.metafields }));
-const reviews = JSON.parse(readFileSync(resolve(SITE, 'src/data/reviews.json'), 'utf8'));
 for (const d of ['assets', 'snippets', 'templates', 'sections', 'config', 'layout', 'locales']) mkdirSync(resolve(THEME, d), { recursive: true });
 
 // ---------- JS ----------
@@ -130,7 +129,7 @@ const tex = [
   ['overnight-mask', 'Whipped balm', 'Thick, but it stays off the pillow.'],
 ];
 const S = {
-  hero: { type: 'hero-photo', settings: { eyebrow: 'Barrier-repair skincare · fragrance-free', heading: 'Skincare for skin that’s', heading_italic: 'had enough.', text: 'Three steps, morning and night. Ceramides in the ratio your skin makes them, nothing that stings, and a barrier that holds water again in 28 days.', primary_label: 'Shop the Routine', primary_product: 'the-routine', secondary_label: 'Take the 2-minute skin quiz', secondary_link: '/pages/skin-quiz', pick_product: 'ceramide-serum', pick_label: 'On her: step 02', rating: '4.8', review_count: '3,912', stat_1: '−31%', stat_1_text: 'water loss in 28 days*', stat_2: '60 days', stat_2_text: 'to use it all, or a refund' },
+  hero: { type: 'hero-photo', settings: { eyebrow: 'Barrier-repair skincare · fragrance-free', heading: 'Skincare for skin that’s', heading_italic: 'had enough.', text: 'Three steps, morning and night. Ceramides in the ratio your skin makes them, nothing that stings, and a barrier that holds water again in 28 days.', primary_label: 'Shop the Routine', primary_product: 'the-routine', secondary_label: 'Take the 2-minute skin quiz', secondary_link: '/pages/skin-quiz', pick_product: 'ceramide-serum', pick_label: 'On her: step 02', stat_1: '−31%', stat_1_text: 'water loss in 28 days*', stat_2: '60 days', stat_2_text: 'to use it all, or a refund' },
     blocks: blocks([['Dullness', 'dullness', 35, 27, 'l'], ['Tightness', 'tightness', 58, 25, 'r'], ['Redness', 'redness', 68, 51, 'r'], ['Breakouts', 'breakouts', 41, 67, 'l']].map(([label, c, x, y, side]) => ({ type: 'concern', settings: { label, link: `/collections/all/concern-${c}`, x, y, side } }))) },
   best: { type: 'product-row', settings: { eyebrow: 'Start here', heading: 'The five formulas.', products: ['ceramide-serum', 'oat-milk-cleanser', 'barrier-cream', 'spf-40-fluid', 'overnight-mask'], link_label: 'Shop all, including sets', link: '/collections/all' } },
   promo: { type: 'promo-band', settings: { eyebrow: 'Giving it?', heading: 'Order by Dec 17 for standard delivery before Christmas Eve.', text: 'The Routine ships boxed, with a free gift note. Add yours in the bag.', product: 'the-routine', button_label: 'Give the Routine', end_date: '2026-12-17' } },
@@ -145,7 +144,7 @@ const S = {
     blocks: blocks([['−31%', 'Water lost through the skin'], ['88%', 'Saw less visible redness'], ['+46%', 'Hydration, 8 hours after one use']].map(([v, l]) => ({ type: 'stat', settings: { value: v, label: l } }))) },
   // No score, star split or repurchase stat here: the section reads them from the reviews app and hides them at zero.
   reviews: { type: 'reviews', settings: { eyebrow: 'Reviews', fine: 'We publish every review, including the ones that sting, and we answer the critical ones.' },
-    blocks: blocks(reviews.reviews.map((r) => ({ type: 'review', settings: { name: r.name, age: r.age, skin_type: r.type, concern: r.concern, product_name: r.product, rating: r.rating, date: r.date, title: r.title, body: r.body, has_photo: false, helpful: r.helpful, reply_by: r.reply?.by || '', reply: r.reply?.text || '' } }))) },
+    blocks: {} }, // the store opens with no reviews; the static site keeps its samples (site/src/data/reviews.json)
   quiz: { type: 'quiz-cta', settings: { eyebrow: 'Not sure where to start?', heading: 'Six questions. Two minutes. One routine that fits.', text: 'Answers move on by themselves. At the end you get your steps in the order you use them, and the set price if they add up to the Routine.', button_label: 'Take the skin quiz', button_link: '/pages/skin-quiz', image_alt: 'The five Dew Theory formulas in a row on off-white paper' } },
 };
 for (const k of Object.keys(S)) if (S[k].blocks) S[k].block_order = order(S[k].blocks);

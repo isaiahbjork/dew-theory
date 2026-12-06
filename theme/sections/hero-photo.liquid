@@ -57,8 +57,20 @@
       {%- endif -%}
     </figure>
     <ul class="hero__proof" role="list" aria-label="{{ section.settings.proof_label | escape }}">
-      {%- if section.settings.rating != blank -%}
-        <li><a href="#reviews"><span><strong>{{ section.settings.rating }}</strong> {% render 'stars', rating: section.settings.rating %}</span><span>{{ 'reviews.from' | t }} {{ section.settings.review_count }} {{ 'reviews.verified_reviews' | t }}</span></a></li>
+      {%- liquid
+        comment
+          The score comes from the reviews app's metafields on the button product (or the one picked) and stays hidden at zero.
+        endcomment
+        assign rated = p
+        if section.settings.proof_product != blank
+          assign rated = section.settings.proof_product
+        endif
+        assign rating = rated.metafields.reviews.rating.value
+        assign rating_count = rated.metafields.reviews.rating_count.value | default: 0
+      -%}
+      {%- if rating != blank and rating_count > 0 -%}
+        {%- assign score = rating.rating | round: 1 -%}
+        <li><a href="#reviews"><span><strong>{{ score }}</strong> {% render 'stars', rating: score %}</span><span>{{ 'reviews.from' | t }} {{ 'reviews.count' | t: count: rating_count }}</span></a></li>
       {%- endif -%}
       {%- if section.settings.stat_1 != blank -%}<li><strong>{{ section.settings.stat_1 | escape }}</strong><span>{{ section.settings.stat_1_text | escape }}</span></li>{%- endif -%}
       {%- if section.settings.stat_2 != blank -%}<li><strong>{{ section.settings.stat_2 | escape }}</strong><span>{{ section.settings.stat_2_text | escape }}</span></li>{%- endif -%}
@@ -91,8 +103,7 @@
     { "type": "text", "id": "pick_label", "label": "Label", "default": "On her: step 02" },
     { "type": "header", "content": "Proof row" },
     { "type": "text", "id": "proof_label", "label": "Label for screen readers", "default": "Results and promises" },
-    { "type": "text", "id": "rating", "label": "Store rating", "default": "4.8" },
-    { "type": "text", "id": "review_count", "label": "Review count", "default": "3,912" },
+    { "type": "product", "id": "proof_product", "label": "Rating from", "info": "Average rating and count from this product's reviews.rating and reviews.rating_count metafields; defaults to the button product. Hidden until it has reviews." },
     { "type": "text", "id": "stat_1", "label": "Number 1", "default": "−31%" },
     { "type": "text", "id": "stat_1_text", "label": "Number 1 text", "default": "water loss in 28 days*" },
     { "type": "text", "id": "stat_2", "label": "Number 2", "default": "60 days" },
