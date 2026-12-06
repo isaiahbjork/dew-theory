@@ -45,7 +45,7 @@ The CSV's metafield columns (`Shape (product.metafields.dew.shape)` and so on) o
 
 ## 3. Import products
 Products → **Import** → choose `products.csv` → check "Overwrite products with matching handles" → **Upload and preview** → **Import products**.
-You get the 10 products listed at the top. Each has 4 images, tags and the metafields above. Tags drive the quiet badges: `back-in-stock` on the SPF and `new` on the new sets. The serum also carries `bestseller`, which shows a badge only once Theme settings → Badges names that tag (leave it empty until sales back it up). They also drive `gift` and the `concern:*` filters.
+You get the 10 products listed at the top. Each has 4 images, tags and the metafields above. Tags drive the quiet badges: `bestseller` on the serum, `back-in-stock` on the SPF, `new` on the new sets. They also drive `gift` and the `concern:*` filters.
 
 Then check that every product is on the **Online Store** sales channel and that the inventory numbers look right. The SPF is set to 18, so its real low-stock line shows (threshold: Theme settings → Product page, default 30).
 

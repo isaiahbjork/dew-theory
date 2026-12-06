@@ -19,7 +19,7 @@
     assign is_gift = true
   endif
   assign badge = ''
-  if settings.bestseller_tag != blank and product.tags contains settings.bestseller_tag
+  if product.tags contains 'bestseller'
     assign badge = 'products.badge_bestseller' | t
   elsif product.tags contains 'back-in-stock'
     assign badge = 'products.badge_back' | t
@@ -117,13 +117,10 @@
           {%- if badge != blank -%}<span class="tag-badge">{{ badge }}</span>{%- endif -%}
         </p>
         <h1 id="pdp-title" class="pdp__title">{{ product.title | escape }}</h1>
-        {%- liquid
-          assign rating = product.metafields.reviews.rating.value
-          assign rating_count = product.metafields.reviews.rating_count.value | default: 0
-        -%}
-        {%- if rating != blank and rating_count > 0 -%}
-          {%- assign score = rating.rating | round: 1 -%}
-          <a class="pdp__rating" href="#reviews">{% render 'stars', rating: score %} <span><strong>{{ score }}</strong> · {{ 'reviews.count' | t: count: rating_count }}</span></a>
+        {%- if m.rating != blank and m.review_count.value > 0 -%}
+          <a class="pdp__rating" href="#reviews">{% render 'stars', rating: m.rating.value %} <span><strong>{{ m.rating.value }}</strong> · {{ 'reviews.count' | t: count: m.review_count.value }}</span></a>
+        {%- else -%}
+          <p class="pdp__rating">{{ 'products.no_reviews' | t }}</p>
         {%- endif -%}
       </div>
       <p class="pdp__price" aria-live="polite" data-price>

@@ -81,12 +81,6 @@
     ]
   },
   {
-    "name": "Badges",
-    "settings": [
-      { "type": "text", "id": "bestseller_tag", "label": "Tag for the Bestseller badge", "info": "Leave empty until sales back it up." }
-    ]
-  },
-  {
     "name": "Favicon",
     "settings": [
       { "type": "image_picker", "id": "favicon", "label": "Favicon" }
