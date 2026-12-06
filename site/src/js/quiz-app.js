@@ -16,6 +16,22 @@ const ans = {};
 let i = 0;
 let wait = null; // the pending move to the next question
 let arrowed = false; // arrow keys only move the choice inside a question; Enter or Space confirms it
+// The result's thumbnails load and decode after the first answer, and those same elements are moved into the result,
+// so it paints once with its images in place (a fresh <img> paints blank for a frame or two, even from the cache).
+const eager = (html) => html.replace(/\sloading="lazy"/g, '');
+let warm = null; // handle -> loaded thumbnail element, used up by the next result
+const warmThumbs = () => {
+  if (warm) return;
+  warm = {};
+  for (const h of ['oat-milk-cleanser', 'ceramide-serum', 'barrier-cream', 'spf-40-fluid', 'overnight-mask']) {
+    const box = document.createElement('div');
+    box.innerHTML = byHandle[h] ? eager(thumb(byHandle[h])) : '';
+    const el = box.firstElementChild;
+    if (!el) continue;
+    warm[h] = el;
+    (el.tagName === 'IMG' ? el : el.querySelector('img'))?.decode?.().catch(() => {});
+  }
+};
 
 function step(focus = true) {
   clearTimeout(wait);
@@ -38,6 +54,7 @@ const next = () => { clearTimeout(wait); if (i < Q.length - 1) { i++; step(); } 
 // picking an answer moves on by itself, after a beat so the picked card shows as picked
 const choose = (input) => {
   ans[input.name] = input.value;
+  warmThumbs();
   clearTimeout(wait);
   wait = setTimeout(next, matchMedia('(prefers-reduced-motion: reduce)').matches ? 120 : 280);
 };
@@ -82,12 +99,14 @@ function result() {
   form.innerHTML = `<div class="result" tabindex="-1">
     <p class="eyebrow">Your routine · ${pick.length} products</p>
     <h2 class="h2">${ans.concern === 'redness' ? 'Calm first, then rebuild.' : ans.concern === 'breakouts' ? 'Gentle beats harsh.' : ans.concern === 'dullness' ? 'Water in, texture out.' : 'Stop the leak, then seal it.'}</h2>
-    <ul class="result__list" role="list">${items.map((p) => `<li class="result__item">${thumb(p)}<div><p class="result__when">${WHEN[p.handle] || ''}</p><a class="h4" href="${url(p.handle)}" style="text-decoration:none">${esc(p.title)}</a><p class="fine">${why[p.handle]}</p></div><strong>${money(p.price)}</strong></li>`).join('')}</ul>
+    <ul class="result__list" role="list">${items.map((p) => `<li class="result__item">${warm?.[p.handle] ? `<i data-thumb="${p.handle}"></i>` : eager(thumb(p))}<div><p class="result__when">${WHEN[p.handle] || ''}</p><a class="h4" href="${url(p.handle)}" style="text-decoration:none">${esc(p.title)}</a><p class="fine">${why[p.handle]}</p></div><strong>${money(p.price)}</strong></li>`).join('')}</ul>
     ${bundle ? `<p>These four are <strong>The Routine</strong>, so you pay <strong>${money(routinePrice)}</strong> instead of ${money(routineCompare)}${extra.length ? ` (plus ${extra.map((h) => byHandle[h].title).join(', ')})` : ''}.</p>` : ''}
     ${!bundle && missing.length === 1 ? `<p class="result__nudge">Add the ${esc(byHandle[missing[0]].title)} and these become <strong>The Routine</strong>: all four for <strong>${money(routinePrice)}</strong> instead of ${money(routineCompare)}. <button class="link" type="button" data-make-routine>Make it the Routine · ${money(routinePrice + extra.reduce((a, h) => a + byHandle[h].price, 0))}</button></p>` : ''}
     ${total >= 90 ? '<p class="result__perk">Over $90, so an Overnight Mask Mini ships free with it.</p>' : ''}
     <div class="hero__ctas"><button class="btn btn--primary btn--lg" type="button" data-add-all>Add all · ${money(total)}</button><button class="btn btn--ghost btn--lg" type="button" data-restart>Start over</button></div>
     <p class="fine">60-day empty-bottle guarantee on all of it. Not working? Email us, keep the bottle, get the refund.</p></div>`;
+  form.querySelectorAll('[data-thumb]').forEach((s) => s.replaceWith(warm[s.dataset.thumb]));
+  warm = null; // a restart warms a fresh set
   const res = form.querySelector('.result');
   res.focus({ preventScroll: true });
   // land the result's first line below the sticky header, not under it

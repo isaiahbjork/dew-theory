@@ -21,8 +21,8 @@ const Ie = {
   play: '<path d="M8 5.5v13l10-6.5-10-6.5Z"/>',
   pause: '<path d="M8.5 5.5v13M15.5 5.5v13"/>',
   rotate: '<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v3.8h3.8"/>'
-}, ne = (e, t = "") => `<svg class="ic ${t}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${Ie[e]}</svg>`;
-function x(e) {
+}, ae = (e, t = "") => `<svg class="ic ${t}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${Ie[e]}</svg>`;
+function _(e) {
   return String(e).replace(/[&<>"]/g, (t) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[t]);
 }
 const de = () => matchMedia("(prefers-reduced-motion: reduce)").matches, A = (e, t = document) => t.querySelector(e), Z = (e, t = document) => [...t.querySelectorAll(e)], j = (e) => `$${e.toFixed(2).replace(/\.00$/, "")}`;
@@ -34,218 +34,218 @@ function Fe() {
     e.classList.add("is-static");
     return;
   }
-  let a = 0, n = !1, s;
-  const i = A(".announce__pause", e);
-  return s = setInterval(() => {
+  let a = 0, n = !1, r;
+  const s = A(".announce__pause", e);
+  return r = setInterval(() => {
     n || document.hidden || (t[a].classList.remove("is-on"), a = (a + 1) % t.length, t[a].classList.add("is-on"));
-  }, 5e3), e.addEventListener("mouseenter", () => n = !0), e.addEventListener("mouseleave", () => n = i?.getAttribute("aria-pressed") === "true"), e.addEventListener("focusin", () => n = !0), i?.addEventListener("click", () => {
-    const d = i.getAttribute("aria-pressed") !== "true";
-    i.setAttribute("aria-pressed", d), n = d, i.innerHTML = ne(d ? "play" : "pause"), i.setAttribute("aria-label", d ? "Play announcements" : "Pause announcements");
-  }), () => clearInterval(s);
+  }, 5e3), e.addEventListener("mouseenter", () => n = !0), e.addEventListener("mouseleave", () => n = s?.getAttribute("aria-pressed") === "true"), e.addEventListener("focusin", () => n = !0), s?.addEventListener("click", () => {
+    const u = s.getAttribute("aria-pressed") !== "true";
+    s.setAttribute("aria-pressed", u), n = u, s.innerHTML = ae(u ? "play" : "pause"), s.setAttribute("aria-label", u ? "Play announcements" : "Pause announcements");
+  }), () => clearInterval(r);
 }
 const Q = /* @__PURE__ */ new Set();
-let ge = null, fe = 0, te = null;
+let ye = null, ge = 0, ne = null;
 const Re = (e, t, a, n) => {
-  const s = Math.abs(n) >= Math.abs(a);
-  for (let i = e; i && i !== t.parentElement; i = i.parentElement) {
-    if (!(i instanceof Element)) continue;
-    const c = getComputedStyle(i);
-    if (s) {
-      if (/(auto|scroll)/.test(c.overflowY) && i.scrollHeight > i.clientHeight + 1 && (n > 0 ? i.scrollTop > 0 : i.scrollTop + i.clientHeight < i.scrollHeight - 1)) return !0;
-    } else if (/(auto|scroll)/.test(c.overflowX) && i.scrollWidth > i.clientWidth + 1 && (a > 0 ? i.scrollLeft > 0 : i.scrollLeft + i.clientWidth < i.scrollWidth - 1)) return !0;
+  const r = Math.abs(n) >= Math.abs(a);
+  for (let s = e; s && s !== t.parentElement; s = s.parentElement) {
+    if (!(s instanceof Element)) continue;
+    const d = getComputedStyle(s);
+    if (r) {
+      if (/(auto|scroll)/.test(d.overflowY) && s.scrollHeight > s.clientHeight + 1 && (n > 0 ? s.scrollTop > 0 : s.scrollTop + s.clientHeight < s.scrollHeight - 1)) return !0;
+    } else if (/(auto|scroll)/.test(d.overflowX) && s.scrollWidth > s.clientWidth + 1 && (a > 0 ? s.scrollLeft > 0 : s.scrollLeft + s.clientWidth < s.scrollWidth - 1)) return !0;
   }
   return !1;
-}, Ce = (e) => {
-  const t = e.touches[0];
-  te = t ? [t.clientX, t.clientY] : null;
 }, Me = (e) => {
-  if (e.touches.length > 1 || !te) return;
-  const t = e.touches[0], a = t.clientX - te[0], n = t.clientY - te[1];
-  te = [t.clientX, t.clientY];
-  const s = [...Q].find((i) => i.contains(e.target));
-  s && Re(e.target, s, a, n) || e.cancelable && e.preventDefault();
+  const t = e.touches[0];
+  ne = t ? [t.clientX, t.clientY] : null;
+}, _e = (e) => {
+  if (e.touches.length > 1 || !ne) return;
+  const t = e.touches[0], a = t.clientX - ne[0], n = t.clientY - ne[1];
+  ne = [t.clientX, t.clientY];
+  const r = [...Q].find((s) => s.contains(e.target));
+  r && Re(e.target, r, a, n) || e.cancelable && e.preventDefault();
 };
-function ye(e) {
+function ve(e) {
   if (!e || Q.has(e) || (Q.add(e), Q.size > 1)) return;
   const t = document.documentElement;
-  fe = scrollY, t.style.setProperty("--lock-gap", `${Math.max(0, innerWidth - t.clientWidth)}px`), t.classList.add("is-locked"), ge?.stop(), addEventListener("touchstart", Ce, { passive: !0 }), addEventListener("touchmove", Me, { passive: !1 });
+  ge = scrollY, t.style.setProperty("--lock-gap", `${Math.max(0, innerWidth - t.clientWidth)}px`), t.classList.add("is-locked"), ye?.stop(), addEventListener("touchstart", Me, { passive: !0 }), addEventListener("touchmove", _e, { passive: !1 });
 }
-function ve(e) {
-  !Q.delete(e) || Q.size || (document.documentElement.classList.remove("is-locked"), removeEventListener("touchstart", Ce), removeEventListener("touchmove", Me), te = null, Math.abs(scrollY - fe) > 1 && scrollTo(0, fe), ge?.start());
+function be(e) {
+  !Q.delete(e) || Q.size || (document.documentElement.classList.remove("is-locked"), removeEventListener("touchstart", Me), removeEventListener("touchmove", _e), ne = null, Math.abs(scrollY - ge) > 1 && scrollTo(0, ge), ye?.start());
 }
 function Oe(e = document) {
   const t = (n) => {
-    let s = n.open;
+    let r = n.open;
     try {
-      s = n.matches(":modal");
+      r = n.matches(":modal");
     } catch {
     }
-    s ? ye(n) : ve(n);
-  }, a = new MutationObserver((n) => n.forEach((s) => t(s.target)));
+    r ? ve(n) : be(n);
+  }, a = new MutationObserver((n) => n.forEach((r) => t(r.target)));
   Z("dialog", e).forEach((n) => {
     n.setAttribute("data-lenis-prevent", ""), a.observe(n, { attributes: !0, attributeFilter: ["open"] }), n.open && t(n);
   });
 }
-function He() {
-  const e = A(".site-header"), t = A(".menu-btn"), a = A("#site-nav"), n = matchMedia("(max-width: 899px)"), s = () => t?.getAttribute("aria-expanded") === "true", i = (c) => {
-    !t || !a || (t.setAttribute("aria-expanded", c), c && a.style.setProperty("--nav-top", `${Math.max(0, Math.round(e?.getBoundingClientRect().bottom ?? 0))}px`), a.classList.toggle("is-open", c), a.toggleAttribute("data-lenis-prevent", c), document.body.classList.toggle("menu-open", c), c ? ye(a) : ve(a), c && a.querySelectorAll("img[data-src]").forEach((d) => {
-      d.src = d.dataset.src, d.removeAttribute("data-src");
+function ze() {
+  const e = A(".site-header"), t = A(".menu-btn"), a = A("#site-nav"), n = matchMedia("(max-width: 899px)"), r = () => t?.getAttribute("aria-expanded") === "true", s = (d) => {
+    !t || !a || (t.setAttribute("aria-expanded", d), d && a.style.setProperty("--nav-top", `${Math.max(0, Math.round(e?.getBoundingClientRect().bottom ?? 0))}px`), a.classList.toggle("is-open", d), a.toggleAttribute("data-lenis-prevent", d), document.body.classList.toggle("menu-open", d), d ? ve(a) : be(a), d && a.querySelectorAll("img[data-src]").forEach((u) => {
+      u.src = u.dataset.src, u.removeAttribute("data-src");
     }));
   };
-  t?.addEventListener("click", () => i(!s())), a?.addEventListener("click", (c) => {
-    c.target.closest("a") && s() && i(!1);
-  }), document.addEventListener("keydown", (c) => {
-    c.key === "Escape" && s() && (i(!1), t.focus());
+  t?.addEventListener("click", () => s(!r())), a?.addEventListener("click", (d) => {
+    d.target.closest("a") && r() && s(!1);
+  }), document.addEventListener("keydown", (d) => {
+    d.key === "Escape" && r() && (s(!1), t.focus());
   }), n.addEventListener?.("change", () => {
-    !n.matches && s() && i(!1);
+    !n.matches && r() && s(!1);
   }), addEventListener("scroll", () => {
-    const c = scrollY;
-    e?.classList.toggle("is-scrolled", c > 8);
+    const d = scrollY;
+    e?.classList.toggle("is-scrolled", d > 8);
   }, { passive: !0 });
 }
-async function ze() {
+async function Be() {
   if (de() || matchMedia("(pointer: coarse)").matches) return null;
   const { default: e } = await import("./dew-lenis.js"), t = new e({ lerp: 0.1, smoothWheel: !0 });
-  ge = t, Q.size && t.stop();
+  ye = t, Q.size && t.stop();
   const a = (n) => {
     t.raf(n), requestAnimationFrame(a);
   };
-  return requestAnimationFrame(a), Z('a[href^="#"]').forEach((n) => n.addEventListener("click", (s) => {
-    const i = n.getAttribute("href");
-    i.length > 1 && A(i) && (s.preventDefault(), t.scrollTo(i, { offset: -72 }), A(i).setAttribute("tabindex", "-1"), A(i).focus({ preventScroll: !0 }));
+  return requestAnimationFrame(a), Z('a[href^="#"]').forEach((n) => n.addEventListener("click", (r) => {
+    const s = n.getAttribute("href");
+    s.length > 1 && A(s) && (r.preventDefault(), t.scrollTo(s, { offset: -72 }), A(s).setAttribute("tabindex", "-1"), A(s).focus({ preventScroll: !0 }));
   })), t;
 }
-function Be(e, t = {}) {
-  const a = A("#cart-drawer"), n = t.freeShipping ?? 60, s = t.thumb || (() => ""), i = t.estimate || (() => null), c = Z("[data-cart-count]");
-  let d = null;
-  const u = () => {
-    a.open || (d = document.activeElement, a.showModal(), ye(a));
-  }, p = () => {
+function He(e, t = {}) {
+  const a = A("#cart-drawer"), n = t.freeShipping ?? 60, r = t.thumb || (() => ""), s = t.estimate || (() => null), d = Z("[data-cart-count]");
+  let u = null;
+  const h = () => {
+    a.open || (u = document.activeElement, a.showModal(), ve(a));
+  }, m = () => {
     a.classList.add("is-closing"), setTimeout(() => {
-      a.close(), a.classList.remove("is-closing"), ve(a), d && d.isConnected && d !== document.body && d.focus({ preventScroll: !0 }), d = null;
+      a.close(), a.classList.remove("is-closing"), be(a), u && u.isConnected && u !== document.body && u.focus({ preventScroll: !0 }), u = null;
     }, de() ? 0 : 220);
   };
-  Z("[data-open-cart]").forEach((g) => g.addEventListener("click", (M) => {
-    M.preventDefault(), u();
+  Z("[data-open-cart]").forEach((g) => g.addEventListener("click", ($) => {
+    $.preventDefault(), h();
   })), a.addEventListener("click", (g) => {
-    (g.target === a || g.target.closest("[data-close-cart]")) && p();
+    (g.target === a || g.target.closest("[data-close-cart]")) && m();
   }), a.addEventListener("cancel", (g) => {
-    g.preventDefault(), p();
+    g.preventDefault(), m();
   });
-  const $ = A(".drawer__body", a), l = A(".drawer__foot", a), h = A(".drawer__live", a);
-  let S = null;
-  function v(g) {
-    S = g, t.onRender?.(g), c.forEach((f) => {
-      f.textContent = g.count, f.hidden = g.count === 0;
-    }), Z("[data-cart-label]").forEach((f) => f.setAttribute("aria-label", `Cart, ${g.count} item${g.count === 1 ? "" : "s"}`));
-    const M = A(".tiers", a);
-    if (M && t.progress) M.innerHTML = t.progress(g);
+  const S = A(".drawer__body", a), l = A(".drawer__foot", a), p = A(".drawer__live", a);
+  let C = null;
+  function y(g) {
+    C = g, t.onRender?.(g), d.forEach((c) => {
+      c.textContent = g.count, c.hidden = g.count === 0;
+    }), Z("[data-cart-label]").forEach((c) => c.setAttribute("aria-label", `Cart, ${g.count} item${g.count === 1 ? "" : "s"}`));
+    const $ = A(".tiers", a);
+    if ($ && t.progress) $.innerHTML = t.progress(g);
     else if (A(".ship-bar", a)) {
-      const f = Math.max(0, n - g.subtotal), H = Math.min(100, g.subtotal / n * 100);
-      A(".ship-bar__msg", a).innerHTML = g.count === 0 ? `Free shipping on orders over ${j(n)}` : f > 0 ? `You're <strong>${j(f)}</strong> from free shipping` : "<strong>Free shipping unlocked.</strong> Nice.", A(".ship-bar__fill", a).style.transform = `scaleX(${H / 100})`, A(".ship-bar", a).setAttribute("aria-valuenow", Math.round(H));
+      const c = Math.max(0, n - g.subtotal), k = Math.min(100, g.subtotal / n * 100);
+      A(".ship-bar__msg", a).innerHTML = g.count === 0 ? `Free shipping on orders over ${j(n)}` : c > 0 ? `You're <strong>${j(c)}</strong> from free shipping` : "<strong>Free shipping unlocked.</strong> Nice.", A(".ship-bar__fill", a).style.transform = `scaleX(${k / 100})`, A(".ship-bar", a).setAttribute("aria-valuenow", Math.round(k));
     }
     if (!g.items.length) {
-      $.innerHTML = `<div class="drawer__empty">
+      S.innerHTML = `<div class="drawer__empty">
         <svg viewBox="0 0 120 140" width="96" aria-hidden="true" fill="none" stroke="#3B2A24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="50" y="8" width="20" height="40" rx="10"/><rect x="44" y="44" width="32" height="18" rx="3"/><path d="M48 62v8c0 4-22 8-22 22v38a6 6 0 0 0 6 6h56a6 6 0 0 0 6-6V92c0-14-22-18-22-22v-8"/><path d="M60 96c-4 5-6 8-6 11a6 6 0 0 0 12 0c0-3-2-6-6-11Z" stroke="#6E1F2B"/></svg>
         <p class="h4">Your bag is empty.</p><p class="muted">Skin that's had enough usually starts with the serum.</p>
         <a class="btn btn--primary" href="${t.shopUrl || "shop.html"}">Shop all six</a><a class="link" href="${t.quizUrl || "quiz.html"}">Or take the 2-minute skin quiz</a></div>`, l.hidden = !0;
       return;
     }
-    l.hidden = !1, $.innerHTML = `<ul class="lines" role="list">${g.items.map((f) => f.gift ? `
-      <li class="line line--gift" data-key="${x(f.key)}">
-        <span class="line__img" aria-hidden="true">${s(f)}</span>
-        <div class="line__info"><span class="line__title">${x(f.title)}</span><p class="line__meta">Gift with your order</p></div>
-        <div class="line__price">${f.compareUnit ? `<s>${j(f.compareUnit)}</s>` : ""}<span>${f.unit === 0 ? "Free" : j(f.line)}</span>
-          <button type="button" class="link link--small" data-remove aria-label="Remove the free ${x(f.title)}">No thanks</button></div>
+    l.hidden = !1, S.innerHTML = `<ul class="lines" role="list">${g.items.map((c) => c.gift ? `
+      <li class="line line--gift" data-key="${_(c.key)}">
+        <span class="line__img" aria-hidden="true">${r(c)}</span>
+        <div class="line__info"><span class="line__title">${_(c.title)}</span><p class="line__meta">Gift with your order</p></div>
+        <div class="line__price">${c.compareUnit ? `<s>${j(c.compareUnit)}</s>` : ""}<span>${c.unit === 0 ? "Free" : j(c.line)}</span>
+          <button type="button" class="link link--small" data-remove aria-label="Remove the free ${_(c.title)}">No thanks</button></div>
       </li>` : `
-      <li class="line" data-key="${x(f.key)}">
-        <a class="line__img" href="${f.url}" tabindex="-1" aria-hidden="true">${s(f)}</a>
+      <li class="line" data-key="${_(c.key)}">
+        <a class="line__img" href="${c.url}" tabindex="-1" aria-hidden="true">${r(c)}</a>
         <div class="line__info">
-          <a class="line__title" href="${f.url}">${x(f.title)}</a>
-          ${f.includes ? `<p class="line__incl">${x(f.includes)}</p>` : ""}
-          <p class="line__meta">${[f.variantTitle, f.plan ? typeof f.plan == "number" ? `Every ${f.plan} weeks, save 10%` : x(f.plan) : ""].filter(Boolean).join(" · ") || "&nbsp;"}</p>
-          <div class="stepper" role="group" aria-label="Quantity for ${x(f.title)}">
-            <button type="button" class="stepper__btn" data-q="-1" aria-label="Remove one ${x(f.title)}">${ne("minus")}</button>
-            <output class="stepper__val" aria-live="polite">${f.qty}</output>
-            <button type="button" class="stepper__btn" data-q="1" aria-label="Add one more ${x(f.title)}">${ne("plus")}</button>
+          <a class="line__title" href="${c.url}">${_(c.title)}</a>
+          ${c.includes ? `<p class="line__incl">${_(c.includes)}</p>` : ""}
+          <p class="line__meta">${[c.variantTitle, c.plan ? typeof c.plan == "number" ? `Every ${c.plan} weeks, save 10%` : _(c.plan) : ""].filter(Boolean).join(" · ") || "&nbsp;"}</p>
+          <div class="stepper" role="group" aria-label="Quantity for ${_(c.title)}">
+            <button type="button" class="stepper__btn" data-q="-1" aria-label="Remove one ${_(c.title)}">${ae("minus")}</button>
+            <output class="stepper__val" aria-live="polite">${c.qty}</output>
+            <button type="button" class="stepper__btn" data-q="1" aria-label="Add one more ${_(c.title)}">${ae("plus")}</button>
           </div>
         </div>
-        <div class="line__price">${f.compareUnit ? `<s>${j(f.compareUnit * f.qty)}</s>` : ""}<span>${j(f.line)}</span>
+        <div class="line__price">${c.compareUnit ? `<s>${j(c.compareUnit * c.qty)}</s>` : ""}<span>${j(c.line)}</span>
           <button type="button" class="link link--small" data-remove>Remove</button></div>
       </li>`).join("")}</ul>${t.extras ? t.extras(g) : t.upsell ? t.upsell(g) : ""}`;
-    const z = A(".drawer__totals", a);
-    z && t.totals ? z.innerHTML = t.totals(g) : A(".drawer__subtotal", a).textContent = j(g.subtotal);
-    const y = i();
-    A(".drawer__eta", a).innerHTML = y ? `${ne("truck")}<span>Arrives by <strong>${y.arrive}</strong>${y.minsLeft != null ? ` if you order in ${y.left}` : ""}</span>` : "";
-    const _ = A("#gift", a), q = A("#gift-note", a);
-    _.checked = g.gift, q.value = g.note, A(".gift__note", a).hidden = !g.gift;
+    const O = A(".drawer__totals", a);
+    O && t.totals ? O.innerHTML = t.totals(g) : A(".drawer__subtotal", a).textContent = j(g.subtotal);
+    const F = s();
+    A(".drawer__eta", a).innerHTML = F ? `${ae("truck")}<span>Arrives by <strong>${F.arrive}</strong>${F.minsLeft != null ? ` if you order in ${F.left}` : ""}</span>` : "";
+    const V = A("#gift", a), B = A("#gift-note", a);
+    V.checked = g.gift, B.value = g.note, A(".gift__note", a).hidden = !g.gift;
   }
-  $.addEventListener("click", async (g) => {
-    const M = g.target.closest("[data-upsell]");
-    if (M) {
-      M.disabled = !0, await e.add([{ handle: M.dataset.upsell, variantId: M.dataset.variant ? +M.dataset.variant : void 0 }], { label: M.dataset.label });
+  S.addEventListener("click", async (g) => {
+    const $ = g.target.closest("[data-upsell]");
+    if ($) {
+      $.disabled = !0, await e.add([{ handle: $.dataset.upsell, variantId: $.dataset.variant ? +$.dataset.variant : void 0 }], { label: $.dataset.label });
       return;
     }
-    const z = g.target.closest(".line");
-    if (!z) return;
-    const y = z.dataset.key, _ = S?.items.find((W) => String(W.key) === y), q = g.target.closest("[data-q]"), f = +(A(".stepper__val", z)?.textContent || 0), H = g.target.closest("[data-remove]") || q && f + +q.dataset.q <= 0;
-    H && _ && t.onRemove?.(_), q && !H && (await e.setQty(y, Math.max(0, f + +q.dataset.q)), h.textContent = `Quantity updated to ${Math.max(0, f + +q.dataset.q)}`), H && (await e.setQty(y, 0), A(".downsell", a) || (h.textContent = "Item removed from bag"), (A(".downsell button", a) || A(".line .stepper__btn", a) || A("[data-close-cart]", a))?.focus());
+    const O = g.target.closest(".line");
+    if (!O) return;
+    const F = O.dataset.key, V = C?.items.find((P) => String(P.key) === F), B = g.target.closest("[data-q]"), c = +(A(".stepper__val", O)?.textContent || 0), k = g.target.closest("[data-remove]") || B && c + +B.dataset.q <= 0;
+    k && V && t.onRemove?.(V), B && !k && (await e.setQty(F, Math.max(0, c + +B.dataset.q)), p.textContent = `Quantity updated to ${Math.max(0, c + +B.dataset.q)}`), k && (await e.setQty(F, 0), A(".downsell", a) || (p.textContent = "Item removed from bag"), (A(".downsell button", a) || A(".line .stepper__btn", a) || A("[data-close-cart]", a))?.focus());
   });
-  const L = A("#gift", a), O = A("#gift-note", a);
+  const L = A("#gift", a), q = A("#gift-note", a);
   return L?.addEventListener("change", () => {
-    A(".gift__note", a).hidden = !L.checked, e.setGift(L.checked, O.value);
-  }), O?.addEventListener("change", () => e.setGift(L.checked, O.value)), document.addEventListener("cart:change", (g) => {
-    const M = g.detail;
-    if (M.added && !M.silent && t.onAdded?.(M)) {
-      v(M.cart), t.onChange?.(M);
+    A(".gift__note", a).hidden = !L.checked, e.setGift(L.checked, q.value);
+  }), q?.addEventListener("change", () => e.setGift(L.checked, q.value)), document.addEventListener("cart:change", (g) => {
+    const $ = g.detail;
+    if ($.added && !$.silent && t.onAdded?.($)) {
+      y($.cart), t.onChange?.($);
       return;
     }
-    v(M.cart), M.added && !M.silent && (u(), h.textContent = `${M.label || "Item"} added to bag. Subtotal ${j(M.cart.subtotal)}.`), t.onChange?.(M);
-  }), e.get().then(v), { open: u, close: p, render: (g) => v(g || S) };
+    y($.cart), $.added && !$.silent && (h(), p.textContent = `${$.label || "Item"} added to bag. Subtotal ${j($.cart.subtotal)}.`), t.onChange?.($);
+  }), e.get().then(y), { open: h, close: m, render: (g) => y(g || C) };
 }
 function Ue(e = document) {
   Z("details.acc", e).forEach((t) => {
     A("summary", t).addEventListener("click", (n) => {
       if (de()) return;
       n.preventDefault();
-      const s = A(".acc__body", t);
+      const r = A(".acc__body", t);
       if (t.open) {
-        const i = s.offsetHeight;
-        s.animate([{ height: `${i}px`, opacity: 1 }, { height: "0px", opacity: 0 }], { duration: 220, easing: "cubic-bezier(.2,.7,.2,1)" }).onfinish = () => t.open = !1;
+        const s = r.offsetHeight;
+        r.animate([{ height: `${s}px`, opacity: 1 }, { height: "0px", opacity: 0 }], { duration: 220, easing: "cubic-bezier(.2,.7,.2,1)" }).onfinish = () => t.open = !1;
       } else {
         t.open = !0;
-        const i = s.offsetHeight;
-        s.animate([{ height: "0px", opacity: 0 }, { height: `${i}px`, opacity: 1 }], { duration: 260, easing: "cubic-bezier(.2,.7,.2,1)" });
+        const s = r.offsetHeight;
+        r.animate([{ height: "0px", opacity: 0 }, { height: `${s}px`, opacity: 1 }], { duration: 260, easing: "cubic-bezier(.2,.7,.2,1)" });
       }
     });
   });
 }
-const Ne = /* @__PURE__ */ JSON.parse('{"shop":{"name":"Dew Theory","freeShippingThreshold":{"amount":"60.00","currencyCode":"USD"},"offers":{"giftHandle":"overnight-mask-mini","giftAt":90,"discountAt":150,"discountPct":15,"firstOrder":{"code":"DEW10","pct":10,"holdMinutes":15},"gapHandles":["ceramide-serum-travel","seven-day-kit","oat-milk-cleanser","spf-40-fluid","overnight-mask"],"trialHandle":"seven-day-kit","cutoff":{"hour":14,"tz":"America/New_York","transitDays":3,"holidays":["2026-11-26","2026-12-25","2027-01-01","2027-01-18","2027-02-15","2027-05-31","2027-07-05","2027-09-06","2027-11-25","2027-12-24"]},"lowStock":30}},"products":{"edges":[{"node":{"id":"gid://shopify/Product/7001","handle":"oat-milk-cleanser","title":"Oat Milk Cleanser","productType":"Cleanser","vendor":"Dew Theory","tags":["step:1","AM","PM","concern:breakouts","concern:redness","fragrance-free"],"tagline":"A low-foam gel-cream that lifts sunscreen and leaves the barrier where it was.","descriptionHtml":"<p>Most cleansers get skin clean by stripping it. This one stops at clean. A pH 5.5 gel-cream with 2% colloidal oat and glycerin that rinses off without the squeak, so the next two steps have something to work with.</p><p>Massage onto dry or damp skin for 30 seconds, rinse with lukewarm water. Takes off mineral SPF in one pass; for heavy makeup, go twice.</p>","metafields":{"step":1,"stepName":"Cleanse","shape":"tube","tint":"#B9C3AE","tintName":"Sage","size":"150 ml / 5 fl oz","keyIngredients":["2% colloidal oat","Glycerin","pH 5.5"],"concerns":["breakouts","redness"],"when":["AM","PM"],"howToUse":"Massage a coin-sized amount onto dry or damp skin for 30 seconds. Rinse with lukewarm water and pat dry. Follow with Ceramide Serum.","inci":"Aqua (Water), Glycerin, Coco-Glucoside, Avena Sativa (Oat) Kernel Flour, Caprylic/Capric Triglyceride, Sodium Lauroyl Glutamate, Betaine, Panthenol, Allantoin, Xanthan Gum, Citric Acid, Sodium Benzoate, Potassium Sorbate.","clinical":"After 2 weeks, 91% said their skin did not feel tight after rinsing (in-use study, 42 participants).","rating":4.8,"reviewCount":812,"downsell":"seven-day-kit","postAdd":["ceramide-serum","spf-40-fluid"],"bundle":"the-routine","complements":["ceramide-serum","barrier-cream","spf-40-fluid"]},"priceRange":{"minVariantPrice":{"amount":"28.00","currencyCode":"USD"}},"variants":{"edges":[{"node":{"id":"gid://shopify/ProductVariant/70011","sku":"DT-CLN-150","title":"150 ml","price":{"amount":"28.00","currencyCode":"USD"},"compareAtPrice":null,"availableForSale":true,"quantityAvailable":340}}]}}},{"node":{"id":"gid://shopify/Product/7002","handle":"ceramide-serum","title":"Ceramide Serum","productType":"Serum","vendor":"Dew Theory","tags":["step:2","AM","PM","concern:redness","concern:tightness","concern:breakouts","concern:dullness","fragrance-free","hero","bestseller"],"tagline":"Three ceramides in the ratio skin makes them, plus 4% niacinamide to calm what’s already red.","descriptionHtml":"<p>The barrier is bricks and mortar: skin cells, and the lipids between them. When the mortar runs low, water gets out and irritants get in. That is the tight, hot, stings-when-you-apply-anything feeling.</p><p>This serum puts the mortar back. Ceramides NP, AP and EOP with cholesterol and fatty acids in a 3:1:1 ratio, the same proportion your skin uses, carried in a watery gel that disappears in about a minute. 4% niacinamide calms visible redness and nudges skin to make more of its own ceramides.</p>","metafields":{"step":2,"stepName":"Repair","shape":"dropper","tint":"#B7C6CF","tintName":"Mist","size":"30 ml / 1 fl oz","keyIngredients":["3% ceramide complex","4% niacinamide","Cholesterol"],"concerns":["redness","tightness","breakouts","dullness"],"when":["AM","PM"],"howToUse":"After cleansing, press 4 to 5 drops into damp skin. AM and PM. Follow with Barrier Cream at night or SPF 40 Fluid in the morning.","inci":"Aqua (Water), Glycerin, Niacinamide, Propanediol, Ceramide NP, Ceramide AP, Ceramide EOP, Phytosphingosine, Cholesterol, Linoleic Acid, Sodium Lauroyl Lactylate, Carbomer, Panthenol, Hydroxyacetophenone, Xanthan Gum, Caprylyl Glycol, Sodium Hydroxide.","clinical":"After 28 days, water loss through the skin fell 31% and 88% saw less visible redness (independent in-use study, 42 participants, measured by Tewameter).","rating":4.9,"reviewCount":1406,"downsell":"ceramide-serum-travel","postAdd":["oat-milk-cleanser","barrier-cream","spf-40-fluid"],"bundle":"repair-duo","complements":["oat-milk-cleanser","barrier-cream","spf-40-fluid"]},"priceRange":{"minVariantPrice":{"amount":"46.00","currencyCode":"USD"}},"variants":{"edges":[{"node":{"id":"gid://shopify/ProductVariant/70021","sku":"DT-SER-30","title":"30 ml","price":{"amount":"46.00","currencyCode":"USD"},"compareAtPrice":null,"availableForSale":true,"quantityAvailable":212}},{"node":{"id":"gid://shopify/ProductVariant/70022","sku":"DT-SER-50","title":"50 ml","price":{"amount":"68.00","currencyCode":"USD"},"compareAtPrice":null,"availableForSale":true,"quantityAvailable":96}},{"node":{"id":"gid://shopify/ProductVariant/70023","sku":"DT-SER-30X2","title":"2 × 30 ml","price":{"amount":"82.00","currencyCode":"USD"},"compareAtPrice":{"amount":"92.00","currencyCode":"USD"},"availableForSale":true,"quantityAvailable":60}}]}}},{"node":{"id":"gid://shopify/Product/7003","handle":"barrier-cream","title":"Barrier Cream","productType":"Moisturiser","vendor":"Dew Theory","tags":["step:3","PM","concern:tightness","concern:redness","fragrance-free"],"tagline":"A cushiony cream with 8% squalane and 5% panthenol. Seals the serum in, no film.","descriptionHtml":"<p>The last step at night. Squalane matches the oil your skin already makes, so it sinks in instead of sitting on top. Panthenol pulls water in and holds it there until morning. Shea butter does the cushioning.</p><p>It is rich enough for skin that flakes around the nose in January and light enough that combination skin keeps using it in July.</p>","metafields":{"step":3,"stepName":"Seal","shape":"jar","tint":"#D9C7AE","tintName":"Sand","size":"50 ml / 1.7 fl oz","keyIngredients":["8% squalane","5% panthenol","Shea butter"],"concerns":["tightness","redness"],"when":["PM"],"howToUse":"Warm a pea-sized amount between fingertips and press over face and neck as the last step at night. Fine to use in the morning under SPF if your skin runs dry.","inci":"Aqua (Water), Squalane, Glycerin, Butyrospermum Parkii (Shea) Butter, Panthenol, Cetearyl Alcohol, Caprylic/Capric Triglyceride, Glyceryl Stearate, Ceramide NP, Cholesterol, Sodium Hyaluronate, Tocopherol, Xanthan Gum, Hydroxyacetophenone, Caprylyl Glycol.","clinical":"Skin hydration up 46% at 8 hours after one application (corneometer, 24 participants).","rating":4.8,"reviewCount":921,"downsell":"seven-day-kit","postAdd":["ceramide-serum","oat-milk-cleanser"],"bundle":"repair-duo","complements":["ceramide-serum","overnight-mask","oat-milk-cleanser"]},"priceRange":{"minVariantPrice":{"amount":"38.00","currencyCode":"USD"}},"variants":{"edges":[{"node":{"id":"gid://shopify/ProductVariant/70031","sku":"DT-CRM-50","title":"50 ml","price":{"amount":"38.00","currencyCode":"USD"},"compareAtPrice":null,"availableForSale":true,"quantityAvailable":280}},{"node":{"id":"gid://shopify/ProductVariant/70032","sku":"DT-CRM-100R","title":"100 ml refill pouch","price":{"amount":"64.00","currencyCode":"USD"},"compareAtPrice":null,"availableForSale":true,"quantityAvailable":74}}]}}},{"node":{"id":"gid://shopify/Product/7004","handle":"spf-40-fluid","title":"SPF 40 Fluid","productType":"Sunscreen","vendor":"Dew Theory","tags":["step:3","AM","concern:breakouts","concern:dullness","fragrance-free","back-in-stock"],"tagline":"18% zinc oxide in a fluid that dries down sheer. The morning version of step three.","descriptionHtml":"<p>Mineral sunscreen used to mean a white cast and a face that looked like it had been dusted with flour. This one is a fluid, tinted the palest apricot so it disappears on most skin tones, with zinc oxide coated so it does not drag.</p><p>Zinc is also the gentlest UV filter for skin that reacts to everything. Two finger-lengths for face and neck, every morning, after the serum.</p>","metafields":{"step":3,"stepName":"Protect","shape":"fluid","tint":"#E8BE9C","tintName":"Apricot","size":"50 ml / 1.7 fl oz","keyIngredients":["18% zinc oxide","Squalane","Broad spectrum SPF 40"],"concerns":["breakouts","dullness"],"when":["AM"],"howToUse":"Shake. Apply two finger-lengths to face and neck as the last morning step. Reapply every 2 hours outdoors and after swimming or sweating.","inci":"Active: Zinc Oxide 18%. Inactive: Aqua (Water), Caprylic/Capric Triglyceride, Squalane, Coco-Caprylate, Polyglyceryl-4 Isostearate, Glycerin, Polyhydroxystearic Acid, Silica, Iron Oxides, Tocopherol, Sodium Chloride, Hydroxyacetophenone.","clinical":"Broad spectrum SPF 40 tested to FDA method. 9 in 10 said it left no visible white cast (in-use study, 38 participants, Fitzpatrick I to VI).","rating":4.6,"reviewCount":388,"downsell":"seven-day-kit","postAdd":["ceramide-serum","oat-milk-cleanser"],"bundle":"the-routine","complements":["oat-milk-cleanser","ceramide-serum","barrier-cream"]},"priceRange":{"minVariantPrice":{"amount":"34.00","currencyCode":"USD"}},"variants":{"edges":[{"node":{"id":"gid://shopify/ProductVariant/70041","sku":"DT-SPF-50","title":"50 ml","price":{"amount":"34.00","currencyCode":"USD"},"compareAtPrice":null,"availableForSale":true,"quantityAvailable":18}}]}}},{"node":{"id":"gid://shopify/Product/7005","handle":"overnight-mask","title":"Overnight Mask","productType":"Mask","vendor":"Dew Theory","tags":["PM","concern:redness","concern:tightness","concern:dullness","fragrance-free"],"tagline":"Two nights a week, in place of the cream. 5% urea and centella for skin that’s been through it.","descriptionHtml":"<p>For the nights after a long flight, a new retinoid, or a week of radiators. A thick, cooling layer with 5% urea to soften rough patches and madecassoside from centella to settle what is red.</p><p>Use it instead of Barrier Cream two or three nights a week. Sleep in it. Rinse off whatever is left in the morning.</p>","metafields":{"step":0,"stepName":"Reset","shape":"jar","tint":"#C7BACB","tintName":"Lilac","size":"75 ml / 2.5 fl oz","keyIngredients":["5% urea","Madecassoside","Squalane"],"concerns":["redness","tightness","dullness"],"when":["PM"],"howToUse":"After the serum, smooth a generous layer over face and neck in place of Barrier Cream. Leave on overnight. Two or three nights a week.","inci":"Aqua (Water), Glycerin, Squalane, Urea, Butylene Glycol, Cetearyl Alcohol, Madecassoside, Panthenol, Allantoin, Ceramide NP, Glyceryl Stearate, Carbomer, Tromethamine, Hydroxyacetophenone, Caprylyl Glycol.","clinical":"Rough texture visibly smoother for 84% after two weeks of use three nights a week (expert grading, 30 participants).","rating":4.7,"reviewCount":261,"downsell":"seven-day-kit","postAdd":["ceramide-serum","barrier-cream"],"bundle":"","complements":["ceramide-serum","barrier-cream","oat-milk-cleanser"]},"priceRange":{"minVariantPrice":{"amount":"42.00","currencyCode":"USD"}},"variants":{"edges":[{"node":{"id":"gid://shopify/ProductVariant/70051","sku":"DT-MSK-75","title":"75 ml","price":{"amount":"42.00","currencyCode":"USD"},"compareAtPrice":null,"availableForSale":true,"quantityAvailable":130}}]}}},{"node":{"id":"gid://shopify/Product/7006","handle":"the-routine","title":"The Routine","productType":"Bundle","vendor":"Dew Theory","tags":["bundle","AM","PM","concern:redness","concern:tightness","concern:breakouts","concern:dullness","fragrance-free"],"tagline":"Cleanser, Ceramide Serum, Barrier Cream and SPF 40 Fluid. Three steps, morning and night.","descriptionHtml":"<p>The whole theory in one box: cleanse, repair, then seal at night or protect in the morning. Four full-size bottles, about ten weeks of twice-a-day use.</p><p>$146 if you buy them one at a time. $124 together.</p>","metafields":{"step":0,"stepName":"Bundle","shape":"bundle","tint":"#E9DDD3","tintName":"Clay","size":"4 full sizes","keyIngredients":["Cleanser 150 ml","Ceramide Serum 30 ml","Barrier Cream 50 ml","SPF 40 Fluid 50 ml"],"concerns":["redness","tightness","breakouts","dullness"],"when":["AM","PM"],"includes":["oat-milk-cleanser","ceramide-serum","barrier-cream","spf-40-fluid"],"howToUse":"AM: Cleanser, Serum, SPF 40 Fluid. PM: Cleanser, Serum, Barrier Cream.","inci":"See each product.","clinical":"Water loss through the skin down 31% and visible redness down for 88% at day 28 (independent in-use study, 42 participants).","rating":4.9,"reviewCount":124,"downsell":"seven-day-kit","postAdd":["overnight-mask"],"bundle":"","complements":["overnight-mask","ceramide-serum-travel"]},"priceRange":{"minVariantPrice":{"amount":"124.00","currencyCode":"USD"}},"variants":{"edges":[{"node":{"id":"gid://shopify/ProductVariant/70061","sku":"DT-RTN-4","title":"Full size set","price":{"amount":"124.00","currencyCode":"USD"},"compareAtPrice":{"amount":"146.00","currencyCode":"USD"},"availableForSale":true,"quantityAvailable":64}}]}}},{"node":{"id":"gid://shopify/Product/7007","handle":"ceramide-serum-travel","title":"Ceramide Serum Travel Size","productType":"Serum","vendor":"Dew Theory","tags":["step:2","AM","PM","concern:redness","concern:tightness","travel","new","fragrance-free"],"tagline":"The same serum in 10 ml. About two weeks of AM and PM, enough to know if your skin agrees.","descriptionHtml":"<p>Exactly the formula in the 30 ml bottle: ceramides NP, AP and EOP with cholesterol and fatty acids at 3:1:1, plus 4% niacinamide. Ten millilitres is roughly two weeks of twice-a-day use.</p><p>If it works for you, the full size costs less per millilitre. If it doesn’t, you’ve spent $16 finding out.</p>","metafields":{"step":2,"stepName":"Repair","shape":"dropper","tint":"#B7C6CF","tintName":"Mist","size":"10 ml / 0.34 fl oz","keyIngredients":["3% ceramide complex","4% niacinamide","Cholesterol"],"concerns":["redness","tightness"],"when":["AM","PM"],"howToUse":"After cleansing, press 4 to 5 drops into damp skin. AM and PM.","inci":"Aqua (Water), Glycerin, Niacinamide, Propanediol, Ceramide NP, Ceramide AP, Ceramide EOP, Phytosphingosine, Cholesterol, Linoleic Acid, Sodium Lauroyl Lactylate, Carbomer, Panthenol, Hydroxyacetophenone, Xanthan Gum, Caprylyl Glycol, Sodium Hydroxide.","clinical":"After 28 days, water loss through the skin fell 31% and 88% saw less visible redness (independent in-use study, 42 participants, measured by Tewameter).","rating":null,"reviewCount":0,"downsell":"","postAdd":["oat-milk-cleanser"],"bundle":"","complements":["oat-milk-cleanser","barrier-cream"],"label":"Ceramide Serum","heightCm":7.6},"priceRange":{"minVariantPrice":{"amount":"16.00","currencyCode":"USD"}},"variants":{"edges":[{"node":{"id":"gid://shopify/ProductVariant/70071","sku":"DT-SER-10","title":"10 ml","price":{"amount":"16.00","currencyCode":"USD"},"compareAtPrice":null,"availableForSale":true,"quantityAvailable":140}}]}}},{"node":{"id":"gid://shopify/Product/7008","handle":"seven-day-kit","title":"7-Day Trial Kit","productType":"Kit","vendor":"Dew Theory","tags":["kit","trial","AM","PM","concern:redness","concern:tightness","concern:breakouts","concern:dullness","new","fragrance-free"],"tagline":"All four steps in minis. One week to see how your skin takes the routine.","descriptionHtml":"<p>The Routine, shrunk to a week: Oat Milk Cleanser, Ceramide Serum, Barrier Cream and SPF 40 Fluid in minis, in a recycled-paper box that fits a wash bag.</p><p>Seven days won’t rebuild a barrier (that takes about 28), but it will tell you whether anything stings. Most people know by night three.</p>","metafields":{"step":0,"stepName":"Trial","shape":"bundle","mini":true,"tint":"#E9DDD3","tintName":"Clay","size":"4 minis, 7 days","keyIngredients":["Cleanser 30 ml","Ceramide Serum 5 ml","Barrier Cream 10 ml","SPF 40 Fluid 10 ml"],"concerns":["redness","tightness","breakouts","dullness"],"when":["AM","PM"],"includes":["oat-milk-cleanser","ceramide-serum","barrier-cream","spf-40-fluid"],"howToUse":"AM: Cleanser, Serum, SPF 40 Fluid. PM: Cleanser, Serum, Barrier Cream. Seven days, twice a day.","inci":"See each product.","clinical":"Same formulas as the full sizes.","rating":null,"reviewCount":0,"downsell":"","postAdd":["ceramide-serum-travel"],"bundle":"","complements":["overnight-mask","ceramide-serum-travel"],"heightCm":10.2},"priceRange":{"minVariantPrice":{"amount":"24.00","currencyCode":"USD"}},"variants":{"edges":[{"node":{"id":"gid://shopify/ProductVariant/70081","sku":"DT-KIT-7","title":"Kit","price":{"amount":"24.00","currencyCode":"USD"},"compareAtPrice":null,"availableForSale":true,"quantityAvailable":75}}]}}},{"node":{"id":"gid://shopify/Product/7009","handle":"repair-duo","title":"The Repair Duo","productType":"Bundle","vendor":"Dew Theory","tags":["bundle","duo","AM","PM","concern:redness","concern:tightness","new","fragrance-free"],"tagline":"Ceramide Serum and Barrier Cream: put the lipids back, then seal them in. $10 less together.","descriptionHtml":"<p>Steps two and three, the two that do the rebuilding. The serum restores the lipids between skin cells; the cream at night keeps the water they hold from leaving.</p><p>$84 bought one at a time. $74 together.</p>","metafields":{"step":0,"stepName":"Bundle","shape":"bundle","tint":"#E9DDD3","tintName":"Clay","size":"2 full sizes","keyIngredients":["Ceramide Serum 30 ml","Barrier Cream 50 ml"],"concerns":["redness","tightness"],"when":["AM","PM"],"includes":["ceramide-serum","barrier-cream"],"howToUse":"AM and PM: serum on damp skin. PM: Barrier Cream after the serum.","inci":"See each product.","clinical":"After 28 days, water loss through the skin fell 31% and 88% saw less visible redness (independent in-use study, 42 participants, measured by Tewameter).","rating":null,"reviewCount":0,"downsell":"ceramide-serum-travel","postAdd":["oat-milk-cleanser","spf-40-fluid"],"bundle":"","complements":["oat-milk-cleanser","spf-40-fluid","overnight-mask"]},"priceRange":{"minVariantPrice":{"amount":"74.00","currencyCode":"USD"}},"variants":{"edges":[{"node":{"id":"gid://shopify/ProductVariant/70091","sku":"DT-DUO-2","title":"Duo","price":{"amount":"74.00","currencyCode":"USD"},"compareAtPrice":{"amount":"84.00","currencyCode":"USD"},"availableForSale":true,"quantityAvailable":90}}]}}},{"node":{"id":"gid://shopify/Product/7010","handle":"overnight-mask-mini","title":"Overnight Mask Mini","productType":"Gift","vendor":"Dew Theory","tags":["gift","PM","fragrance-free"],"tagline":"A 15 ml Overnight Mask, on us when your bag passes the gift threshold.","descriptionHtml":"<p>Five or six nights of the Overnight Mask: 5% urea, madecassoside and squalane for the rough weeks.</p><p>Not sold on its own. It’s added to your bag automatically once your order passes the gift threshold.</p>","metafields":{"step":0,"stepName":"Gift","shape":"jar","tint":"#C7BACB","tintName":"Lilac","size":"15 ml / 0.5 fl oz","keyIngredients":["5% urea","Madecassoside","Squalane"],"concerns":["redness","tightness","dullness"],"when":["PM"],"howToUse":"After the serum, smooth a generous layer over face and neck in place of Barrier Cream. Leave on overnight. Two or three nights a week.","inci":"Aqua (Water), Glycerin, Squalane, Urea, Butylene Glycol, Cetearyl Alcohol, Madecassoside, Panthenol, Allantoin, Ceramide NP, Glyceryl Stearate, Carbomer, Tromethamine, Hydroxyacetophenone, Caprylyl Glycol.","clinical":"Rough texture visibly smoother for 84% after two weeks of use three nights a week (expert grading, 30 participants).","rating":null,"reviewCount":0,"downsell":"","postAdd":[],"bundle":"","complements":[],"heightCm":4.2,"label":"Overnight Mask"},"priceRange":{"minVariantPrice":{"amount":"14.00","currencyCode":"USD"}},"variants":{"edges":[{"node":{"id":"gid://shopify/ProductVariant/70101","sku":"DT-MSK-15","title":"Mini","price":{"amount":"14.00","currencyCode":"USD"},"compareAtPrice":null,"availableForSale":true,"quantityAvailable":400}}]}}}]}}'), be = {
+const Ne = /* @__PURE__ */ JSON.parse('{"shop":{"name":"Dew Theory","freeShippingThreshold":{"amount":"60.00","currencyCode":"USD"},"offers":{"giftHandle":"overnight-mask-mini","giftAt":90,"discountAt":150,"discountPct":15,"firstOrder":{"code":"DEW10","pct":10,"holdMinutes":15},"gapHandles":["ceramide-serum-travel","seven-day-kit","oat-milk-cleanser","spf-40-fluid","overnight-mask"],"trialHandle":"seven-day-kit","cutoff":{"hour":14,"tz":"America/New_York","transitDays":3,"holidays":["2026-11-26","2026-12-25","2027-01-01","2027-01-18","2027-02-15","2027-05-31","2027-07-05","2027-09-06","2027-11-25","2027-12-24"]},"lowStock":30}},"products":{"edges":[{"node":{"id":"gid://shopify/Product/7001","handle":"oat-milk-cleanser","title":"Oat Milk Cleanser","productType":"Cleanser","vendor":"Dew Theory","tags":["step:1","AM","PM","concern:breakouts","concern:redness","fragrance-free"],"tagline":"A low-foam gel-cream that lifts sunscreen and leaves the barrier where it was.","descriptionHtml":"<p>Most cleansers get skin clean by stripping it. This one stops at clean. A pH 5.5 gel-cream with 2% colloidal oat and glycerin that rinses off without the squeak, so the next two steps have something to work with.</p><p>Massage onto dry or damp skin for 30 seconds, rinse with lukewarm water. Takes off mineral SPF in one pass; for heavy makeup, go twice.</p>","metafields":{"step":1,"stepName":"Cleanse","shape":"tube","tint":"#B9C3AE","tintName":"Sage","size":"150 ml / 5 fl oz","keyIngredients":["2% colloidal oat","Glycerin","pH 5.5"],"concerns":["breakouts","redness"],"when":["AM","PM"],"howToUse":"Massage a coin-sized amount onto dry or damp skin for 30 seconds. Rinse with lukewarm water and pat dry. Follow with Ceramide Serum.","inci":"Aqua (Water), Glycerin, Coco-Glucoside, Avena Sativa (Oat) Kernel Flour, Caprylic/Capric Triglyceride, Sodium Lauroyl Glutamate, Betaine, Panthenol, Allantoin, Xanthan Gum, Citric Acid, Sodium Benzoate, Potassium Sorbate.","clinical":"After 2 weeks, 91% said their skin did not feel tight after rinsing (in-use study, 42 participants).","rating":4.8,"reviewCount":812,"downsell":"seven-day-kit","postAdd":["ceramide-serum","spf-40-fluid"],"bundle":"the-routine","complements":["ceramide-serum","barrier-cream","spf-40-fluid"]},"priceRange":{"minVariantPrice":{"amount":"28.00","currencyCode":"USD"}},"variants":{"edges":[{"node":{"id":"gid://shopify/ProductVariant/70011","sku":"DT-CLN-150","title":"150 ml","price":{"amount":"28.00","currencyCode":"USD"},"compareAtPrice":null,"availableForSale":true,"quantityAvailable":340}}]}}},{"node":{"id":"gid://shopify/Product/7002","handle":"ceramide-serum","title":"Ceramide Serum","productType":"Serum","vendor":"Dew Theory","tags":["step:2","AM","PM","concern:redness","concern:tightness","concern:breakouts","concern:dullness","fragrance-free","hero","bestseller"],"tagline":"Three ceramides in the ratio skin makes them, plus 4% niacinamide to calm what’s already red.","descriptionHtml":"<p>The barrier is bricks and mortar: skin cells, and the lipids between them. When the mortar runs low, water gets out and irritants get in. That is the tight, hot, stings-when-you-apply-anything feeling.</p><p>This serum puts the mortar back. Ceramides NP, AP and EOP with cholesterol and fatty acids in a 3:1:1 ratio, the same proportion your skin uses, carried in a watery gel that disappears in about a minute. 4% niacinamide calms visible redness and nudges skin to make more of its own ceramides.</p>","metafields":{"step":2,"stepName":"Repair","shape":"dropper","tint":"#B7C6CF","tintName":"Mist","size":"30 ml / 1 fl oz","keyIngredients":["3% ceramide complex","4% niacinamide","Cholesterol"],"concerns":["redness","tightness","breakouts","dullness"],"when":["AM","PM"],"howToUse":"After cleansing, press 4 to 5 drops into damp skin. AM and PM. Follow with Barrier Cream at night or SPF 40 Fluid in the morning.","inci":"Aqua (Water), Glycerin, Niacinamide, Propanediol, Ceramide NP, Ceramide AP, Ceramide EOP, Phytosphingosine, Cholesterol, Linoleic Acid, Sodium Lauroyl Lactylate, Carbomer, Panthenol, Hydroxyacetophenone, Xanthan Gum, Caprylyl Glycol, Sodium Hydroxide.","clinical":"After 28 days, water loss through the skin fell 31% and 88% saw less visible redness (independent in-use study, 42 participants, measured by Tewameter).","rating":4.9,"reviewCount":1406,"downsell":"ceramide-serum-travel","postAdd":["oat-milk-cleanser","barrier-cream","spf-40-fluid"],"bundle":"repair-duo","complements":["oat-milk-cleanser","barrier-cream","spf-40-fluid"]},"priceRange":{"minVariantPrice":{"amount":"46.00","currencyCode":"USD"}},"variants":{"edges":[{"node":{"id":"gid://shopify/ProductVariant/70021","sku":"DT-SER-30","title":"30 ml","price":{"amount":"46.00","currencyCode":"USD"},"compareAtPrice":null,"availableForSale":true,"quantityAvailable":212}},{"node":{"id":"gid://shopify/ProductVariant/70022","sku":"DT-SER-50","title":"50 ml","price":{"amount":"68.00","currencyCode":"USD"},"compareAtPrice":null,"availableForSale":true,"quantityAvailable":96}},{"node":{"id":"gid://shopify/ProductVariant/70023","sku":"DT-SER-30X2","title":"2 × 30 ml","price":{"amount":"82.00","currencyCode":"USD"},"compareAtPrice":{"amount":"92.00","currencyCode":"USD"},"availableForSale":true,"quantityAvailable":60}}]}}},{"node":{"id":"gid://shopify/Product/7003","handle":"barrier-cream","title":"Barrier Cream","productType":"Moisturiser","vendor":"Dew Theory","tags":["step:3","PM","concern:tightness","concern:redness","fragrance-free"],"tagline":"A cushiony cream with 8% squalane and 5% panthenol. Seals the serum in, no film.","descriptionHtml":"<p>The last step at night. Squalane matches the oil your skin already makes, so it sinks in instead of sitting on top. Panthenol pulls water in and holds it there until morning. Shea butter does the cushioning.</p><p>It is rich enough for skin that flakes around the nose in January and light enough that combination skin keeps using it in July.</p>","metafields":{"step":3,"stepName":"Seal","shape":"jar","tint":"#D9C7AE","tintName":"Sand","size":"50 ml / 1.7 fl oz","keyIngredients":["8% squalane","5% panthenol","Shea butter"],"concerns":["tightness","redness"],"when":["PM"],"howToUse":"Warm a pea-sized amount between fingertips and press over face and neck as the last step at night. Fine to use in the morning under SPF if your skin runs dry.","inci":"Aqua (Water), Squalane, Glycerin, Butyrospermum Parkii (Shea) Butter, Panthenol, Cetearyl Alcohol, Caprylic/Capric Triglyceride, Glyceryl Stearate, Ceramide NP, Cholesterol, Sodium Hyaluronate, Tocopherol, Xanthan Gum, Hydroxyacetophenone, Caprylyl Glycol.","clinical":"Skin hydration up 46% at 8 hours after one application (corneometer, 24 participants).","rating":4.8,"reviewCount":921,"downsell":"seven-day-kit","postAdd":["ceramide-serum","oat-milk-cleanser"],"bundle":"repair-duo","complements":["ceramide-serum","overnight-mask","oat-milk-cleanser"]},"priceRange":{"minVariantPrice":{"amount":"38.00","currencyCode":"USD"}},"variants":{"edges":[{"node":{"id":"gid://shopify/ProductVariant/70031","sku":"DT-CRM-50","title":"50 ml","price":{"amount":"38.00","currencyCode":"USD"},"compareAtPrice":null,"availableForSale":true,"quantityAvailable":280}},{"node":{"id":"gid://shopify/ProductVariant/70032","sku":"DT-CRM-100R","title":"100 ml refill pouch","price":{"amount":"64.00","currencyCode":"USD"},"compareAtPrice":null,"availableForSale":true,"quantityAvailable":74}}]}}},{"node":{"id":"gid://shopify/Product/7004","handle":"spf-40-fluid","title":"SPF 40 Fluid","productType":"Sunscreen","vendor":"Dew Theory","tags":["step:3","AM","concern:breakouts","concern:dullness","fragrance-free","back-in-stock"],"tagline":"18% zinc oxide in a fluid that dries down sheer. The morning version of step three.","descriptionHtml":"<p>Mineral sunscreen used to mean a white cast and a face that looked like it had been dusted with flour. This one is a fluid, tinted the palest apricot so it disappears on most skin tones, with zinc oxide coated so it does not drag.</p><p>Zinc is also the gentlest UV filter for skin that reacts to everything. Two finger-lengths for face and neck, every morning, after the serum.</p>","metafields":{"step":3,"stepName":"Protect","shape":"fluid","tint":"#E8BE9C","tintName":"Apricot","size":"50 ml / 1.7 fl oz","keyIngredients":["18% zinc oxide","Squalane","Broad spectrum SPF 40"],"concerns":["breakouts","dullness"],"when":["AM"],"howToUse":"Shake. Apply two finger-lengths to face and neck as the last morning step. Reapply every 2 hours outdoors and after swimming or sweating.","inci":"Active: Zinc Oxide 18%. Inactive: Aqua (Water), Caprylic/Capric Triglyceride, Squalane, Coco-Caprylate, Polyglyceryl-4 Isostearate, Glycerin, Polyhydroxystearic Acid, Silica, Iron Oxides, Tocopherol, Sodium Chloride, Hydroxyacetophenone.","clinical":"Broad spectrum SPF 40 tested to FDA method. 9 in 10 said it left no visible white cast (in-use study, 38 participants, Fitzpatrick I to VI).","rating":4.6,"reviewCount":388,"downsell":"seven-day-kit","postAdd":["ceramide-serum","oat-milk-cleanser"],"bundle":"the-routine","complements":["oat-milk-cleanser","ceramide-serum","barrier-cream"]},"priceRange":{"minVariantPrice":{"amount":"34.00","currencyCode":"USD"}},"variants":{"edges":[{"node":{"id":"gid://shopify/ProductVariant/70041","sku":"DT-SPF-50","title":"50 ml","price":{"amount":"34.00","currencyCode":"USD"},"compareAtPrice":null,"availableForSale":true,"quantityAvailable":18}}]}}},{"node":{"id":"gid://shopify/Product/7005","handle":"overnight-mask","title":"Overnight Mask","productType":"Mask","vendor":"Dew Theory","tags":["PM","concern:redness","concern:tightness","concern:dullness","fragrance-free"],"tagline":"Two nights a week, in place of the cream. 5% urea and centella for skin that’s been through it.","descriptionHtml":"<p>For the nights after a long flight, a new retinoid, or a week of radiators. A thick, cooling layer with 5% urea to soften rough patches and madecassoside from centella to settle what is red.</p><p>Use it instead of Barrier Cream two or three nights a week. Sleep in it. Rinse off whatever is left in the morning.</p>","metafields":{"step":0,"stepName":"Reset","shape":"jar","tint":"#C7BACB","tintName":"Lilac","size":"75 ml / 2.5 fl oz","keyIngredients":["5% urea","Madecassoside","Squalane"],"concerns":["redness","tightness","dullness"],"when":["PM"],"howToUse":"After the serum, smooth a generous layer over face and neck in place of Barrier Cream. Leave on overnight. Two or three nights a week.","inci":"Aqua (Water), Glycerin, Squalane, Urea, Butylene Glycol, Cetearyl Alcohol, Madecassoside, Panthenol, Allantoin, Ceramide NP, Glyceryl Stearate, Carbomer, Tromethamine, Hydroxyacetophenone, Caprylyl Glycol.","clinical":"Rough texture visibly smoother for 84% after two weeks of use three nights a week (expert grading, 30 participants).","rating":4.7,"reviewCount":261,"downsell":"seven-day-kit","postAdd":["ceramide-serum","barrier-cream"],"bundle":"","complements":["ceramide-serum","barrier-cream","oat-milk-cleanser"]},"priceRange":{"minVariantPrice":{"amount":"42.00","currencyCode":"USD"}},"variants":{"edges":[{"node":{"id":"gid://shopify/ProductVariant/70051","sku":"DT-MSK-75","title":"75 ml","price":{"amount":"42.00","currencyCode":"USD"},"compareAtPrice":null,"availableForSale":true,"quantityAvailable":130}}]}}},{"node":{"id":"gid://shopify/Product/7006","handle":"the-routine","title":"The Routine","productType":"Bundle","vendor":"Dew Theory","tags":["bundle","AM","PM","concern:redness","concern:tightness","concern:breakouts","concern:dullness","fragrance-free"],"tagline":"Cleanser, Ceramide Serum, Barrier Cream and SPF 40 Fluid. Three steps, morning and night.","descriptionHtml":"<p>The whole theory in one box: cleanse, repair, then seal at night or protect in the morning. Four full-size bottles, about ten weeks of twice-a-day use.</p><p>$146 if you buy them one at a time. $124 together.</p>","metafields":{"step":0,"stepName":"Bundle","shape":"bundle","tint":"#E9DDD3","tintName":"Clay","size":"4 full sizes","keyIngredients":["Cleanser 150 ml","Ceramide Serum 30 ml","Barrier Cream 50 ml","SPF 40 Fluid 50 ml"],"concerns":["redness","tightness","breakouts","dullness"],"when":["AM","PM"],"includes":["oat-milk-cleanser","ceramide-serum","barrier-cream","spf-40-fluid"],"howToUse":"AM: Cleanser, Serum, SPF 40 Fluid. PM: Cleanser, Serum, Barrier Cream.","inci":"See each product.","clinical":"Water loss through the skin down 31% and visible redness down for 88% at day 28 (independent in-use study, 42 participants).","rating":4.9,"reviewCount":124,"downsell":"seven-day-kit","postAdd":["overnight-mask"],"bundle":"","complements":["overnight-mask","ceramide-serum-travel"]},"priceRange":{"minVariantPrice":{"amount":"124.00","currencyCode":"USD"}},"variants":{"edges":[{"node":{"id":"gid://shopify/ProductVariant/70061","sku":"DT-RTN-4","title":"Full size set","price":{"amount":"124.00","currencyCode":"USD"},"compareAtPrice":{"amount":"146.00","currencyCode":"USD"},"availableForSale":true,"quantityAvailable":64}}]}}},{"node":{"id":"gid://shopify/Product/7007","handle":"ceramide-serum-travel","title":"Ceramide Serum Travel Size","productType":"Serum","vendor":"Dew Theory","tags":["step:2","AM","PM","concern:redness","concern:tightness","travel","new","fragrance-free"],"tagline":"The same serum in 10 ml. About two weeks of AM and PM, enough to know if your skin agrees.","descriptionHtml":"<p>Exactly the formula in the 30 ml bottle: ceramides NP, AP and EOP with cholesterol and fatty acids at 3:1:1, plus 4% niacinamide. Ten millilitres is roughly two weeks of twice-a-day use.</p><p>If it works for you, the full size costs less per millilitre. If it doesn’t, you’ve spent $16 finding out.</p>","metafields":{"step":2,"stepName":"Repair","shape":"dropper","tint":"#B7C6CF","tintName":"Mist","size":"10 ml / 0.34 fl oz","keyIngredients":["3% ceramide complex","4% niacinamide","Cholesterol"],"concerns":["redness","tightness"],"when":["AM","PM"],"howToUse":"After cleansing, press 4 to 5 drops into damp skin. AM and PM.","inci":"Aqua (Water), Glycerin, Niacinamide, Propanediol, Ceramide NP, Ceramide AP, Ceramide EOP, Phytosphingosine, Cholesterol, Linoleic Acid, Sodium Lauroyl Lactylate, Carbomer, Panthenol, Hydroxyacetophenone, Xanthan Gum, Caprylyl Glycol, Sodium Hydroxide.","clinical":"After 28 days, water loss through the skin fell 31% and 88% saw less visible redness (independent in-use study, 42 participants, measured by Tewameter).","rating":null,"reviewCount":0,"downsell":"","postAdd":["oat-milk-cleanser"],"bundle":"","complements":["oat-milk-cleanser","barrier-cream"],"label":"Ceramide Serum","heightCm":7.6},"priceRange":{"minVariantPrice":{"amount":"16.00","currencyCode":"USD"}},"variants":{"edges":[{"node":{"id":"gid://shopify/ProductVariant/70071","sku":"DT-SER-10","title":"10 ml","price":{"amount":"16.00","currencyCode":"USD"},"compareAtPrice":null,"availableForSale":true,"quantityAvailable":140}}]}}},{"node":{"id":"gid://shopify/Product/7008","handle":"seven-day-kit","title":"7-Day Trial Kit","productType":"Kit","vendor":"Dew Theory","tags":["kit","trial","AM","PM","concern:redness","concern:tightness","concern:breakouts","concern:dullness","new","fragrance-free"],"tagline":"All four steps in minis. One week to see how your skin takes the routine.","descriptionHtml":"<p>The Routine, shrunk to a week: Oat Milk Cleanser, Ceramide Serum, Barrier Cream and SPF 40 Fluid in minis, in a recycled-paper box that fits a wash bag.</p><p>Seven days won’t rebuild a barrier (that takes about 28), but it will tell you whether anything stings. Most people know by night three.</p>","metafields":{"step":0,"stepName":"Trial","shape":"bundle","mini":true,"tint":"#E9DDD3","tintName":"Clay","size":"4 minis, 7 days","keyIngredients":["Cleanser 30 ml","Ceramide Serum 5 ml","Barrier Cream 10 ml","SPF 40 Fluid 10 ml"],"concerns":["redness","tightness","breakouts","dullness"],"when":["AM","PM"],"includes":["oat-milk-cleanser","ceramide-serum","barrier-cream","spf-40-fluid"],"howToUse":"AM: Cleanser, Serum, SPF 40 Fluid. PM: Cleanser, Serum, Barrier Cream. Seven days, twice a day.","inci":"See each product.","clinical":"Same formulas as the full sizes.","rating":null,"reviewCount":0,"downsell":"","postAdd":["ceramide-serum-travel"],"bundle":"","complements":["overnight-mask","ceramide-serum-travel"],"heightCm":10.2},"priceRange":{"minVariantPrice":{"amount":"24.00","currencyCode":"USD"}},"variants":{"edges":[{"node":{"id":"gid://shopify/ProductVariant/70081","sku":"DT-KIT-7","title":"Kit","price":{"amount":"24.00","currencyCode":"USD"},"compareAtPrice":null,"availableForSale":true,"quantityAvailable":75}}]}}},{"node":{"id":"gid://shopify/Product/7009","handle":"repair-duo","title":"The Repair Duo","productType":"Bundle","vendor":"Dew Theory","tags":["bundle","duo","AM","PM","concern:redness","concern:tightness","new","fragrance-free"],"tagline":"Ceramide Serum and Barrier Cream: put the lipids back, then seal them in. $10 less together.","descriptionHtml":"<p>Steps two and three, the two that do the rebuilding. The serum restores the lipids between skin cells; the cream at night keeps the water they hold from leaving.</p><p>$84 bought one at a time. $74 together.</p>","metafields":{"step":0,"stepName":"Bundle","shape":"bundle","tint":"#E9DDD3","tintName":"Clay","size":"2 full sizes","keyIngredients":["Ceramide Serum 30 ml","Barrier Cream 50 ml"],"concerns":["redness","tightness"],"when":["AM","PM"],"includes":["ceramide-serum","barrier-cream"],"howToUse":"AM and PM: serum on damp skin. PM: Barrier Cream after the serum.","inci":"See each product.","clinical":"After 28 days, water loss through the skin fell 31% and 88% saw less visible redness (independent in-use study, 42 participants, measured by Tewameter).","rating":null,"reviewCount":0,"downsell":"ceramide-serum-travel","postAdd":["oat-milk-cleanser","spf-40-fluid"],"bundle":"","complements":["oat-milk-cleanser","spf-40-fluid","overnight-mask"]},"priceRange":{"minVariantPrice":{"amount":"74.00","currencyCode":"USD"}},"variants":{"edges":[{"node":{"id":"gid://shopify/ProductVariant/70091","sku":"DT-DUO-2","title":"Duo","price":{"amount":"74.00","currencyCode":"USD"},"compareAtPrice":{"amount":"84.00","currencyCode":"USD"},"availableForSale":true,"quantityAvailable":90}}]}}},{"node":{"id":"gid://shopify/Product/7010","handle":"overnight-mask-mini","title":"Overnight Mask Mini","productType":"Gift","vendor":"Dew Theory","tags":["gift","PM","fragrance-free"],"tagline":"A 15 ml Overnight Mask, on us when your bag passes the gift threshold.","descriptionHtml":"<p>Five or six nights of the Overnight Mask: 5% urea, madecassoside and squalane for the rough weeks.</p><p>Not sold on its own. It’s added to your bag automatically once your order passes the gift threshold.</p>","metafields":{"step":0,"stepName":"Gift","shape":"jar","tint":"#C7BACB","tintName":"Lilac","size":"15 ml / 0.5 fl oz","keyIngredients":["5% urea","Madecassoside","Squalane"],"concerns":["redness","tightness","dullness"],"when":["PM"],"howToUse":"After the serum, smooth a generous layer over face and neck in place of Barrier Cream. Leave on overnight. Two or three nights a week.","inci":"Aqua (Water), Glycerin, Squalane, Urea, Butylene Glycol, Cetearyl Alcohol, Madecassoside, Panthenol, Allantoin, Ceramide NP, Glyceryl Stearate, Carbomer, Tromethamine, Hydroxyacetophenone, Caprylyl Glycol.","clinical":"Rough texture visibly smoother for 84% after two weeks of use three nights a week (expert grading, 30 participants).","rating":null,"reviewCount":0,"downsell":"","postAdd":[],"bundle":"","complements":[],"heightCm":4.2,"label":"Overnight Mask"},"priceRange":{"minVariantPrice":{"amount":"14.00","currencyCode":"USD"}},"variants":{"edges":[{"node":{"id":"gid://shopify/ProductVariant/70101","sku":"DT-MSK-15","title":"Mini","price":{"amount":"14.00","currencyCode":"USD"},"compareAtPrice":null,"availableForSale":true,"quantityAvailable":400}}]}}}]}}'), we = {
   data: Ne
-}, _e = { hour: 14, tz: "America/New_York", transitDays: 3, holidays: [] };
-let ee = { ..._e };
-function xe(e = {}) {
-  ee = { ..._e, ...Object.fromEntries(Object.entries(e).filter(([, t]) => t != null && t !== "")) };
+}, xe = { hour: 14, tz: "America/New_York", transitDays: 3, holidays: [] };
+let te = { ...xe };
+function Ee(e = {}) {
+  te = { ...xe, ...Object.fromEntries(Object.entries(e).filter(([, t]) => t != null && t !== "")) };
 }
-function Ve(e, t) {
-  const a = new Intl.DateTimeFormat("en-US", { timeZone: t, hour: "numeric", minute: "numeric", hour12: !1, year: "numeric", month: "numeric", day: "numeric" }), n = Object.fromEntries(a.formatToParts(e).map((s) => [s.type, s.value]));
+function Ge(e, t) {
+  const a = new Intl.DateTimeFormat("en-US", { timeZone: t, hour: "numeric", minute: "numeric", hour12: !1, year: "numeric", month: "numeric", day: "numeric" }), n = Object.fromEntries(a.formatToParts(e).map((r) => [r.type, r.value]));
   return { h: +n.hour % 24, m: +n.minute, y: +n.year, mo: +n.month, d: +n.day };
 }
-const je = (e) => `${e.getFullYear()}-${String(e.getMonth() + 1).padStart(2, "0")}-${String(e.getDate()).padStart(2, "0")}`;
-function Ge(e = /* @__PURE__ */ new Date()) {
-  const { hour: t, tz: a } = ee, n = +ee.transitDays, s = new Set((Array.isArray(ee.holidays) ? ee.holidays : String(ee.holidays).split(/[\s,]+/)).filter(Boolean)), i = (v) => [0, 6].includes(v.getDay()) || s.has(je(v)), c = Ve(e, a), d = new Date(c.y, c.mo - 1, c.d, 12), u = (v) => {
+const Ve = (e) => `${e.getFullYear()}-${String(e.getMonth() + 1).padStart(2, "0")}-${String(e.getDate()).padStart(2, "0")}`;
+function je(e = /* @__PURE__ */ new Date()) {
+  const { hour: t, tz: a } = te, n = +te.transitDays, r = new Set((Array.isArray(te.holidays) ? te.holidays : String(te.holidays).split(/[\s,]+/)).filter(Boolean)), s = (y) => [0, 6].includes(y.getDay()) || r.has(Ve(y)), d = Ge(e, a), u = new Date(d.y, d.mo - 1, d.d, 12), h = (y) => {
     do
-      v.setDate(v.getDate() + 1);
-    while (i(v));
-    return v;
-  }, p = !i(d) && c.h < +t, $ = new Date(d);
-  p || u($);
-  const l = new Date($);
-  for (let v = 0; v < n; v++) u(l);
-  const h = p ? (+t - c.h) * 60 - c.m : null, S = (v) => v.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
-  return { arrive: S(l), ship: S($), minsLeft: h, shipsToday: p };
+      y.setDate(y.getDate() + 1);
+    while (s(y));
+    return y;
+  }, m = !s(u) && d.h < +t, S = new Date(u);
+  m || h(S);
+  const l = new Date(S);
+  for (let y = 0; y < n; y++) h(l);
+  const p = m ? (+t - d.h) * 60 - d.m : null, C = (y) => y.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+  return { arrive: C(l), ship: C(S), minsLeft: p, shipsToday: m };
 }
-const We = (e) => e >= 60 ? `${Math.floor(e / 60)}h ${String(e % 60).padStart(2, "0")}m` : `${e}m`, Ee = be.data.products.edges.map(({ node: e }) => ({
+const We = (e) => e >= 60 ? `${Math.floor(e / 60)}h ${String(e % 60).padStart(2, "0")}m` : `${e}m`, Te = we.data.products.edges.map(({ node: e }) => ({
   id: e.id,
   handle: e.handle,
   title: e.title,
@@ -263,75 +263,75 @@ const We = (e) => e >= 60 ? `${Math.floor(e / 60)}h ${String(e % 60).padStart(2,
     compareAt: t.compareAtPrice ? +t.compareAtPrice.amount : null,
     stock: t.quantityAvailable
   }))
-})), Ae = Object.fromEntries(Ee.map((e) => [e.handle, e]));
-Ee.filter((e) => !e.tags.includes("gift"));
-const Ye = be.data.shop.offers;
-+be.data.shop.freeShippingThreshold.amount;
-Ae["the-routine"].includes.map((e) => Ae[e]);
-xe(Ye.cutoff);
-const me = (e, t = {}) => document.dispatchEvent(new CustomEvent("cart:change", { detail: { cart: e, ...t } }));
+})), Se = Object.fromEntries(Te.map((e) => [e.handle, e]));
+Te.filter((e) => !e.tags.includes("gift"));
+const Ye = we.data.shop.offers;
++we.data.shop.freeShippingThreshold.amount;
+Se["the-routine"].includes.map((e) => Se[e]);
+Ee(Ye.cutoff);
+const fe = (e, t = {}) => document.dispatchEvent(new CustomEvent("cart:change", { detail: { cart: e, ...t } }));
 function Xe(e = window.Shopify && window.Shopify.routes && window.Shopify.routes.root || "/") {
-  const t = (s) => s.ok ? s.json() : s.json().then((i) => {
-    throw new Error(i.description || "Cart error");
-  }), a = (s) => ({
-    items: s.items.map((i) => ({
-      key: i.key,
-      handle: i.handle,
-      variantId: i.variant_id,
-      qty: i.quantity,
-      title: i.product_title,
-      variantTitle: i.variant_title && i.variant_title !== "Default Title" ? i.variant_title : "",
-      unit: i.final_price / 100,
-      compareUnit: i.original_price > i.final_price ? i.original_price / 100 : null,
-      line: i.final_line_price / 100,
-      image: i.image,
-      url: i.url,
-      gift: !!(i.properties && i.properties._gift),
-      plan: i.selling_plan_allocation ? i.selling_plan_allocation.selling_plan.name : null
+  const t = (r) => r.ok ? r.json() : r.json().then((s) => {
+    throw new Error(s.description || "Cart error");
+  }), a = (r) => ({
+    items: r.items.map((s) => ({
+      key: s.key,
+      handle: s.handle,
+      variantId: s.variant_id,
+      qty: s.quantity,
+      title: s.product_title,
+      variantTitle: s.variant_title && s.variant_title !== "Default Title" ? s.variant_title : "",
+      unit: s.final_price / 100,
+      compareUnit: s.original_price > s.final_price ? s.original_price / 100 : null,
+      line: s.final_line_price / 100,
+      image: s.image,
+      url: s.url,
+      gift: !!(s.properties && s.properties._gift),
+      plan: s.selling_plan_allocation ? s.selling_plan_allocation.selling_plan.name : null
     })),
-    subtotal: s.items_subtotal_price / 100,
-    total: s.total_price / 100,
-    count: s.item_count,
-    note: s.note || "",
-    gift: !!(s.attributes && s.attributes.gift === "yes"),
-    discounts: (s.cart_level_discount_applications || []).map((i) => ({ title: i.title, amount: i.total_allocated_amount / 100 }))
-  }), n = (s, i) => fetch(e + s, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(i) }).then(t);
+    subtotal: r.items_subtotal_price / 100,
+    total: r.total_price / 100,
+    count: r.item_count,
+    note: r.note || "",
+    gift: !!(r.attributes && r.attributes.gift === "yes"),
+    discounts: (r.cart_level_discount_applications || []).map((s) => ({ title: s.title, amount: s.total_allocated_amount / 100 }))
+  }), n = (r, s) => fetch(e + r, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(s) }).then(t);
   return {
     get: () => fetch(`${e}cart.js`).then(t).then(a),
-    async add(s, i = {}) {
-      await n("cart/add.js", { items: s.map((d) => ({ id: d.variantId, quantity: d.qty || 1, ...d.plan ? { selling_plan: d.plan } : {}, ...d.properties ? { properties: d.properties } : {} })) });
-      const c = a(await fetch(`${e}cart.js`).then(t));
-      return me(c, { added: s, ...i }), c;
+    async add(r, s = {}) {
+      await n("cart/add.js", { items: r.map((u) => ({ id: u.variantId, quantity: u.qty || 1, ...u.plan ? { selling_plan: u.plan } : {}, ...u.properties ? { properties: u.properties } : {} })) });
+      const d = a(await fetch(`${e}cart.js`).then(t));
+      return fe(d, { added: r, ...s }), d;
     },
-    async setQty(s, i, c = {}) {
-      const d = a(await n("cart/change.js", { id: s, quantity: i }));
-      return me(d, c), d;
+    async setQty(r, s, d = {}) {
+      const u = a(await n("cart/change.js", { id: r, quantity: s }));
+      return fe(u, d), u;
     },
-    async setGift(s, i) {
-      return a(await n("cart/update.js", { note: i, attributes: { gift: s ? "yes" : "no" } }));
+    async setGift(r, s) {
+      return a(await n("cart/update.js", { note: s, attributes: { gift: r ? "yes" : "no" } }));
     },
     // Cart AJAX API discount codes (an empty string removes them); checkout also gets ?discount= as a fallback
-    async setDiscount(s) {
-      return a(await n("cart/update.js", { discount: s }));
+    async setDiscount(r) {
+      return a(await n("cart/update.js", { discount: r }));
     },
     async refresh() {
-      const s = a(await fetch(`${e}cart.js`).then(t));
-      return me(s, { silent: !0 }), s;
+      const r = a(await fetch(`${e}cart.js`).then(t));
+      return fe(r, { silent: !0 }), r;
     }
   };
 }
 function Ze(e) {
   const t = e.querySelector(".carousel"), a = () => (t.querySelector(".carousel__track > *")?.offsetWidth || 300) + 24;
-  e.querySelectorAll("[data-car]").forEach((s) => s.addEventListener("click", () => t.scrollBy({ left: +s.dataset.car * a(), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }))), t.addEventListener("keydown", (s) => {
-    (s.key === "ArrowRight" || s.key === "ArrowLeft") && (s.preventDefault(), t.scrollBy({ left: (s.key === "ArrowRight" ? 1 : -1) * a(), behavior: "smooth" }));
+  e.querySelectorAll("[data-car]").forEach((r) => r.addEventListener("click", () => t.scrollBy({ left: +r.dataset.car * a(), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }))), t.addEventListener("keydown", (r) => {
+    (r.key === "ArrowRight" || r.key === "ArrowLeft") && (r.preventDefault(), t.scrollBy({ left: (r.key === "ArrowRight" ? 1 : -1) * a(), behavior: "smooth" }));
   });
   const n = () => {
-    const [s, i] = e.querySelectorAll("[data-car]");
-    s.disabled = t.scrollLeft < 8, i.disabled = t.scrollLeft > t.scrollWidth - t.clientWidth - 8;
+    const [r, s] = e.querySelectorAll("[data-car]");
+    r.disabled = t.scrollLeft < 8, s.disabled = t.scrollLeft > t.scrollWidth - t.clientWidth - 8;
   };
   t.addEventListener("scroll", n, { passive: !0 }), n();
 }
-const K = [
+const ee = [
   { k: "feel", q: "An hour after washing, your skin feels…", o: [["tight", "Tight", "Like it shrank a size"], ["ok", "Comfortable", "Nothing to report"], ["shiny", "Shiny", "Oily by mid-morning"], ["mixed", "Both", "Tight cheeks, shiny nose"]] },
   { k: "concern", q: "What bothers you most right now?", o: [["redness", "Redness", "Flushing, red patches"], ["tightness", "Tightness", "Flaking, rough dry spots"], ["breakouts", "Breakouts", "Congestion, bumps"], ["dullness", "Dullness", "Rough, uneven, grey"]] },
   { k: "react", q: "When you try a new product, it…", o: [["often", "Stings often", "Most things burn a bit"], ["some", "Sometimes", "Acids and retinoids, mostly"], ["rarely", "Rarely", "My skin tolerates a lot"], ["unsure", "Not sure", "I don’t try many"]] },
@@ -339,81 +339,95 @@ const K = [
   { k: "sun", q: "On a normal day, your sun exposure is…", o: [["in", "Mostly indoors", "Office, home, windows"], ["commute", "A commute", "Out and about"], ["out", "A lot", "Outdoor work or sport"], ["varies", "It varies", "Depends on the season"]] },
   { k: "when", q: "When will you actually do it?", o: [["both", "Morning and night", "Twice a day is fine"], ["pm", "Night only", "Mornings are chaos"], ["am", "Morning only", "I’m asleep by ten"], ["both2", "Whenever I remember", "Honestly"]] }
 ];
-function Qe(e, { byHandle: t, cart: a, money: n, routinePrice: s = 124, routineCompare: i = 146, url: c = (u) => `product.html?handle=${u}`, thumb: d = (u) => u.image ? `<img src="${u.image}" width="96" height="120" alt="" loading="lazy">` : "" }) {
-  const u = e.querySelector("[data-quiz]"), p = e.querySelector("[data-progress]"), $ = e.querySelector("[data-progress-text]"), l = {};
-  let h = 0, S = null, v = !1;
-  function L(y = !0) {
-    clearTimeout(S);
-    const _ = K[h];
-    p.style.width = `${(h + 1) / (K.length + 1) * 100}%`, $.textContent = `Question ${h + 1} of ${K.length}`, u.innerHTML = `<fieldset class="q"><legend class="h2">${x(_.q)}</legend>
-    <div class="q__opts">${_.o.map(([f, H, W], V) => `<label class="q__opt"><input type="radio" name="${_.k}" value="${f}" ${l[_.k] === f ? "checked" : ""}/><span><em aria-hidden="true">${String.fromCharCode(65 + V)}</em><b>${H}</b><i>${W}</i></span></label>`).join("")}</div></fieldset>
-    <div class="quiz__nav"><button class="btn btn--ghost" type="button" data-back ${h === 0 ? "disabled" : ""}>Back</button></div><p class="fine quiz__hint" data-hint aria-live="polite"></p>`;
-    const q = u.querySelector("legend");
-    q.setAttribute("tabindex", "-1"), e.dispatchEvent(new CustomEvent("quiz:step", { detail: { i: h, key: _.k } })), y && (q.focus({ preventScroll: !0 }), q.getBoundingClientRect().top < 80 && q.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+function Qe(e, { byHandle: t, cart: a, money: n, routinePrice: r = 124, routineCompare: s = 146, url: d = (h) => `product.html?handle=${h}`, thumb: u = (h) => h.image ? `<img src="${h.image}" width="96" height="120" alt="" loading="lazy">` : "" }) {
+  const h = e.querySelector("[data-quiz]"), m = e.querySelector("[data-progress]"), S = e.querySelector("[data-progress-text]"), l = {};
+  let p = 0, C = null, y = !1;
+  const L = (c) => c.replace(/\sloading="lazy"/g, "");
+  let q = null;
+  const g = () => {
+    if (!q) {
+      q = {};
+      for (const c of ["oat-milk-cleanser", "ceramide-serum", "barrier-cream", "spf-40-fluid", "overnight-mask"]) {
+        const k = document.createElement("div");
+        k.innerHTML = t[c] ? L(u(t[c])) : "";
+        const P = k.firstElementChild;
+        P && (q[c] = P, (P.tagName === "IMG" ? P : P.querySelector("img"))?.decode?.().catch(() => {
+        }));
+      }
+    }
+  };
+  function $(c = !0) {
+    clearTimeout(C);
+    const k = ee[p];
+    m.style.width = `${(p + 1) / (ee.length + 1) * 100}%`, S.textContent = `Question ${p + 1} of ${ee.length}`, h.innerHTML = `<fieldset class="q"><legend class="h2">${_(k.q)}</legend>
+    <div class="q__opts">${k.o.map(([H, J, x], Y) => `<label class="q__opt"><input type="radio" name="${k.k}" value="${H}" ${l[k.k] === H ? "checked" : ""}/><span><em aria-hidden="true">${String.fromCharCode(65 + Y)}</em><b>${J}</b><i>${x}</i></span></label>`).join("")}</div></fieldset>
+    <div class="quiz__nav"><button class="btn btn--ghost" type="button" data-back ${p === 0 ? "disabled" : ""}>Back</button></div><p class="fine quiz__hint" data-hint aria-live="polite"></p>`;
+    const P = h.querySelector("legend");
+    P.setAttribute("tabindex", "-1"), e.dispatchEvent(new CustomEvent("quiz:step", { detail: { i: p, key: k.k } })), c && (P.focus({ preventScroll: !0 }), P.getBoundingClientRect().top < 80 && P.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
   }
   const O = () => {
-    clearTimeout(S), h < K.length - 1 ? (h++, L()) : z();
-  }, g = (y) => {
-    l[y.name] = y.value, clearTimeout(S), S = setTimeout(O, matchMedia("(prefers-reduced-motion: reduce)").matches ? 120 : 280);
-  }, M = (y) => {
-    const _ = u.querySelector("[data-hint]");
-    _ && (_.textContent = y);
+    clearTimeout(C), p < ee.length - 1 ? (p++, $()) : B();
+  }, F = (c) => {
+    l[c.name] = c.value, g(), clearTimeout(C), C = setTimeout(O, matchMedia("(prefers-reduced-motion: reduce)").matches ? 120 : 280);
+  }, V = (c) => {
+    const k = h.querySelector("[data-hint]");
+    k && (k.textContent = c);
   };
-  u.addEventListener("pointerdown", () => {
-    v = !1;
-  }), u.addEventListener("keydown", (y) => {
-    const _ = y.target.closest?.(".q__opt input");
-    if (_) {
-      if (y.key.startsWith("Arrow")) {
-        v = !0;
+  h.addEventListener("pointerdown", () => {
+    y = !1;
+  }), h.addEventListener("keydown", (c) => {
+    const k = c.target.closest?.(".q__opt input");
+    if (k) {
+      if (c.key.startsWith("Arrow")) {
+        y = !0;
         return;
       }
-      v = !1, y.key === "Enter" && (y.preventDefault(), _.checked = !0, g(_));
+      y = !1, c.key === "Enter" && (c.preventDefault(), k.checked = !0, F(k));
     }
-  }), u.addEventListener("change", (y) => {
-    l[y.target.name] = y.target.value, M(v ? "Press Enter to go on with this answer." : "");
-  }), u.addEventListener("click", (y) => {
-    if (y.target.closest("[data-back]")) {
-      clearTimeout(S), h--, L();
+  }), h.addEventListener("change", (c) => {
+    l[c.target.name] = c.target.value, V(y ? "Press Enter to go on with this answer." : "");
+  }), h.addEventListener("click", (c) => {
+    if (c.target.closest("[data-back]")) {
+      clearTimeout(C), p--, $();
       return;
     }
-    const _ = y.target.closest(".q__opt input");
-    _ && !v && g(_);
-  }), u.addEventListener("submit", (y) => {
-    y.preventDefault(), u.querySelector(".q") && l[K[h].k] && O();
+    const k = c.target.closest(".q__opt input");
+    k && !y && F(k);
+  }), h.addEventListener("submit", (c) => {
+    c.preventDefault(), h.querySelector(".q") && l[ee[p].k] && O();
   });
-  function z() {
-    p.style.width = "100%", $.textContent = "Done. Here is your routine.";
-    const y = ["oat-milk-cleanser", "ceramide-serum"], _ = { "oat-milk-cleanser": "Cleans without the tight feeling.", "ceramide-serum": "Puts the lipids back. Everyone gets this one." };
-    l.when !== "am" && (l.feel !== "shiny" || l.concern === "redness" || l.concern === "tightness") && (y.push("barrier-cream"), _["barrier-cream"] = l.feel === "tight" ? "Your skin is losing water overnight; this seals it in." : "Locks the serum in at night."), l.when !== "pm" && l.sun !== "in" ? (y.push("spf-40-fluid"), _["spf-40-fluid"] = l.react === "often" ? "Zinc is the gentlest filter for skin that stings." : "Your days include sun. Mineral, sheer, step three in the morning.") : l.when !== "pm" && (y.push("spf-40-fluid"), _["spf-40-fluid"] = "Even indoors, windows let UVA through."), (l.concern === "dullness" || l.concern === "tightness" && l.feel === "tight") && (y.push("overnight-mask"), _["overnight-mask"] = "Two nights a week, for the rough patches.");
-    const q = ["oat-milk-cleanser", "ceramide-serum", "barrier-cream", "spf-40-fluid"], f = q.every((w) => y.includes(w)), H = ["oat-milk-cleanser", "ceramide-serum", "spf-40-fluid", "barrier-cream", "overnight-mask"];
-    y.sort((w, R) => H.indexOf(w) - H.indexOf(R));
-    const W = { "oat-milk-cleanser": "AM + PM", "ceramide-serum": "AM + PM", "spf-40-fluid": "AM", "barrier-cream": "PM", "overnight-mask": "PM, twice a week" }, V = y.map((w) => t[w]), he = V.reduce((w, R) => w + R.price, 0), E = y.filter((w) => !q.includes(w)), ie = q.filter((w) => !y.includes(w)), J = f ? s + E.reduce((w, R) => w + t[R].price, 0) : he;
-    u.innerHTML = `<div class="result" tabindex="-1">
-    <p class="eyebrow">Your routine · ${y.length} products</p>
+  function B() {
+    m.style.width = "100%", S.textContent = "Done. Here is your routine.";
+    const c = ["oat-milk-cleanser", "ceramide-serum"], k = { "oat-milk-cleanser": "Cleans without the tight feeling.", "ceramide-serum": "Puts the lipids back. Everyone gets this one." };
+    l.when !== "am" && (l.feel !== "shiny" || l.concern === "redness" || l.concern === "tightness") && (c.push("barrier-cream"), k["barrier-cream"] = l.feel === "tight" ? "Your skin is losing water overnight; this seals it in." : "Locks the serum in at night."), l.when !== "pm" && l.sun !== "in" ? (c.push("spf-40-fluid"), k["spf-40-fluid"] = l.react === "often" ? "Zinc is the gentlest filter for skin that stings." : "Your days include sun. Mineral, sheer, step three in the morning.") : l.when !== "pm" && (c.push("spf-40-fluid"), k["spf-40-fluid"] = "Even indoors, windows let UVA through."), (l.concern === "dullness" || l.concern === "tightness" && l.feel === "tight") && (c.push("overnight-mask"), k["overnight-mask"] = "Two nights a week, for the rough patches.");
+    const P = ["oat-milk-cleanser", "ceramide-serum", "barrier-cream", "spf-40-fluid"], H = P.every((v) => c.includes(v)), J = ["oat-milk-cleanser", "ceramide-serum", "spf-40-fluid", "barrier-cream", "overnight-mask"];
+    c.sort((v, i) => J.indexOf(v) - J.indexOf(i));
+    const x = { "oat-milk-cleanser": "AM + PM", "ceramide-serum": "AM + PM", "spf-40-fluid": "AM", "barrier-cream": "PM", "overnight-mask": "PM, twice a week" }, Y = c.map((v) => t[v]), ie = Y.reduce((v, i) => v + i.price, 0), U = c.filter((v) => !P.includes(v)), ue = P.filter((v) => !c.includes(v)), he = H ? r + U.reduce((v, i) => v + t[i].price, 0) : ie;
+    h.innerHTML = `<div class="result" tabindex="-1">
+    <p class="eyebrow">Your routine · ${c.length} products</p>
     <h2 class="h2">${l.concern === "redness" ? "Calm first, then rebuild." : l.concern === "breakouts" ? "Gentle beats harsh." : l.concern === "dullness" ? "Water in, texture out." : "Stop the leak, then seal it."}</h2>
-    <ul class="result__list" role="list">${V.map((w) => `<li class="result__item">${d(w)}<div><p class="result__when">${W[w.handle] || ""}</p><a class="h4" href="${c(w.handle)}" style="text-decoration:none">${x(w.title)}</a><p class="fine">${_[w.handle]}</p></div><strong>${n(w.price)}</strong></li>`).join("")}</ul>
-    ${f ? `<p>These four are <strong>The Routine</strong>, so you pay <strong>${n(s)}</strong> instead of ${n(i)}${E.length ? ` (plus ${E.map((w) => t[w].title).join(", ")})` : ""}.</p>` : ""}
-    ${!f && ie.length === 1 ? `<p class="result__nudge">Add the ${x(t[ie[0]].title)} and these become <strong>The Routine</strong>: all four for <strong>${n(s)}</strong> instead of ${n(i)}. <button class="link" type="button" data-make-routine>Make it the Routine · ${n(s + E.reduce((w, R) => w + t[R].price, 0))}</button></p>` : ""}
-    ${J >= 90 ? '<p class="result__perk">Over $90, so an Overnight Mask Mini ships free with it.</p>' : ""}
-    <div class="hero__ctas"><button class="btn btn--primary btn--lg" type="button" data-add-all>Add all · ${n(J)}</button><button class="btn btn--ghost btn--lg" type="button" data-restart>Start over</button></div>
-    <p class="fine">60-day empty-bottle guarantee on all of it. Not working? Email us, keep the bottle, get the refund.</p></div>`;
-    const Y = u.querySelector(".result");
-    Y.focus({ preventScroll: !0 });
-    const ue = (document.querySelector(".site-header")?.offsetHeight || 64) + 24, re = Y.getBoundingClientRect().top;
-    (re < ue || re > innerHeight * 0.6) && scrollTo({ top: scrollY + re - ue, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }), e.dispatchEvent(new CustomEvent("quiz:step", { detail: { i: K.length, key: "result" } })), u.querySelector("[data-add-all]").addEventListener("click", () => {
-      const w = (oe) => ({ handle: oe, variantId: t[oe].variantId }), R = f ? [w("the-routine"), ...E.map(w)] : y.map(w);
-      a.add(R, { label: "Your routine" });
-    }), u.querySelector("[data-restart]").addEventListener("click", () => {
-      h = 0, Object.keys(l).forEach((w) => delete l[w]), L();
-    }), u.querySelector("[data-make-routine]")?.addEventListener("click", () => {
-      const w = (R) => ({ handle: R, variantId: t[R].variantId });
-      a.add([w("the-routine"), ...E.map(w)], { label: "The Routine" });
+    <ul class="result__list" role="list">${Y.map((v) => `<li class="result__item">${q?.[v.handle] ? `<i data-thumb="${v.handle}"></i>` : L(u(v))}<div><p class="result__when">${x[v.handle] || ""}</p><a class="h4" href="${d(v.handle)}" style="text-decoration:none">${_(v.title)}</a><p class="fine">${k[v.handle]}</p></div><strong>${n(v.price)}</strong></li>`).join("")}</ul>
+    ${H ? `<p>These four are <strong>The Routine</strong>, so you pay <strong>${n(r)}</strong> instead of ${n(s)}${U.length ? ` (plus ${U.map((v) => t[v].title).join(", ")})` : ""}.</p>` : ""}
+    ${!H && ue.length === 1 ? `<p class="result__nudge">Add the ${_(t[ue[0]].title)} and these become <strong>The Routine</strong>: all four for <strong>${n(r)}</strong> instead of ${n(s)}. <button class="link" type="button" data-make-routine>Make it the Routine · ${n(r + U.reduce((v, i) => v + t[i].price, 0))}</button></p>` : ""}
+    ${he >= 90 ? '<p class="result__perk">Over $90, so an Overnight Mask Mini ships free with it.</p>' : ""}
+    <div class="hero__ctas"><button class="btn btn--primary btn--lg" type="button" data-add-all>Add all · ${n(he)}</button><button class="btn btn--ghost btn--lg" type="button" data-restart>Start over</button></div>
+    <p class="fine">60-day empty-bottle guarantee on all of it. Not working? Email us, keep the bottle, get the refund.</p></div>`, h.querySelectorAll("[data-thumb]").forEach((v) => v.replaceWith(q[v.dataset.thumb])), q = null;
+    const oe = h.querySelector(".result");
+    oe.focus({ preventScroll: !0 });
+    const pe = (document.querySelector(".site-header")?.offsetHeight || 64) + 24, K = oe.getBoundingClientRect().top;
+    (K < pe || K > innerHeight * 0.6) && scrollTo({ top: scrollY + K - pe, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }), e.dispatchEvent(new CustomEvent("quiz:step", { detail: { i: ee.length, key: "result" } })), h.querySelector("[data-add-all]").addEventListener("click", () => {
+      const v = (o) => ({ handle: o, variantId: t[o].variantId }), i = H ? [v("the-routine"), ...U.map(v)] : c.map(v);
+      a.add(i, { label: "Your routine" });
+    }), h.querySelector("[data-restart]").addEventListener("click", () => {
+      p = 0, Object.keys(l).forEach((v) => delete l[v]), $();
+    }), h.querySelector("[data-make-routine]")?.addEventListener("click", () => {
+      const v = (i) => ({ handle: i, variantId: t[i].variantId });
+      a.add([v("the-routine"), ...U.map(v)], { label: "The Routine" });
     });
   }
-  L(!1);
+  $(!1);
 }
-const D = (e, t = document) => t.querySelector(e), G = { get: (e) => {
+const D = (e, t = document) => t.querySelector(e), W = { get: (e) => {
   try {
     return JSON.parse(localStorage.getItem(e));
   } catch {
@@ -435,9 +449,9 @@ const D = (e, t = document) => t.querySelector(e), G = { get: (e) => {
     sessionStorage.setItem(e, t);
   } catch {
   }
-} }, ae = "dt-code-hold", $e = "dt-recent";
+} }, re = "dt-code-hold", $e = "dt-recent";
 function Je(e) {
-  const t = e.firstOrder || {}, a = () => G.get(ae);
+  const t = e.firstOrder || {}, a = () => W.get(re);
   return {
     enabled: t.enabled !== !1 && !!t.code,
     active() {
@@ -451,12 +465,12 @@ function Je(e) {
     claim() {
       const n = a();
       if (n) return n;
-      const s = { code: t.code, pct: t.pct, exp: Date.now() + (t.holdMinutes || 15) * 6e4 };
-      return G.set(ae, s), s;
+      const r = { code: t.code, pct: t.pct, exp: Date.now() + (t.holdMinutes || 15) * 6e4 };
+      return W.set(re, r), r;
     },
     end() {
       const n = a();
-      n && !n.ended && (n.ended = !0, G.set(ae, n));
+      n && !n.ended && (n.ended = !0, W.set(re, n));
     },
     left() {
       const n = a();
@@ -464,335 +478,335 @@ function Je(e) {
     }
   };
 }
-const Se = (e) => {
+const Ce = (e) => {
   const t = Math.ceil(e / 1e3);
   return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
 };
-function Ke({ cart: e, catalog: t, cfg: a, money: n, checkout: s, drawer: i }) {
-  const c = Je(a), d = a.giftHandle, u = (r) => !!d && r.handle === d, p = (r) => r.items.filter((o) => !u(o)).reduce((o, m) => o + m.line, 0), $ = (r, o) => r.items.some((m) => m.handle === o || (t.get(m.handle)?.includes || []).includes(o)), l = () => D(".drawer__live"), h = (r) => {
+function Ke({ cart: e, catalog: t, cfg: a, money: n, checkout: r, drawer: s }) {
+  const d = Je(a), u = a.giftHandle, h = (i) => !!u && i.handle === u, m = (i) => i.items.filter((o) => !h(o)).reduce((o, f) => o + f.line, 0), S = (i, o) => i.items.some((f) => f.handle === o || (t.get(f.handle)?.includes || []).includes(o)), l = () => D(".drawer__live"), p = (i) => {
     const o = l();
     o && (o.textContent = "", requestAnimationFrame(() => {
-      o.textContent = r;
+      o.textContent = i;
     }));
   };
-  let S = { items: [], subtotal: 0, count: 0 }, v = null, L = "";
-  const O = () => [
+  let C = { items: [], subtotal: 0, count: 0 }, y = null, L = "";
+  const q = () => [
     { at: a.freeShipping, label: "Free shipping", short: "Shipping" },
-    a.giftAt && d && t.get(d) ? { at: a.giftAt, label: `Free ${t.get(d).title}`, short: "Gift", gift: t.get(d) } : null,
+    a.giftAt && u && t.get(u) ? { at: a.giftAt, label: `Free ${t.get(u).title}`, short: "Gift", gift: t.get(u) } : null,
     a.discountAt ? { at: a.discountAt, label: `${a.discountPct}% off the bag`, short: `${a.discountPct}% off` } : null
-  ].filter((r) => r && r.at > 0).sort((r, o) => r.at - o.at);
-  function g(r) {
-    const o = O(), m = p(r), b = o[o.length - 1].at, C = o.find((F) => m < F.at), T = r.count === 0 ? `Free shipping over ${n(a.freeShipping)}${o[1] ? `, a gift over ${n(o[1].at)}` : ""}.` : C ? `<strong>${n(C.at - m)}</strong> to ${C.label.charAt(0).toLowerCase()}${C.label.slice(1)}` : `<strong>Everything unlocked.</strong> Free shipping, the gift and ${a.discountPct}% off.`, B = Math.min(100, m / b * 100);
-    return `<p class="tiers__msg" id="tiers-msg">${T}</p>
-      <div class="tiers__track" role="progressbar" aria-labelledby="tiers-msg" aria-valuemin="0" aria-valuemax="${b}" aria-valuenow="${Math.min(b, Math.round(m))}" aria-valuetext="${n(m)} of ${n(b)}">
-        <div class="tiers__fill" style="transform:scaleX(${B / 100})"></div>
-        ${o.map((F) => `<span class="tiers__node${m >= F.at ? " is-on" : ""}" style="left:${F.at / b * 100}%">${F.gift ? `<span class="tiers__dot tiers__dot--gift">${F.gift.thumb}</span>` : '<span class="tiers__dot"></span>'}<span class="tiers__lbl">${F.short}<em>${n(F.at)}</em></span></span>`).join("")}
+  ].filter((i) => i && i.at > 0).sort((i, o) => i.at - o.at);
+  function g(i) {
+    const o = q(), f = m(i), b = o[o.length - 1].at, M = o.find((R) => f < R.at), E = i.count === 0 ? `Free shipping over ${n(a.freeShipping)}${o[1] ? `, a gift over ${n(o[1].at)}` : ""}.` : M ? `<strong>${n(M.at - f)}</strong> to ${M.label.charAt(0).toLowerCase()}${M.label.slice(1)}` : `<strong>Everything unlocked.</strong> Free shipping, the gift and ${a.discountPct}% off.`, z = Math.min(100, f / b * 100);
+    return `<p class="tiers__msg" id="tiers-msg">${E}</p>
+      <div class="tiers__track" role="progressbar" aria-labelledby="tiers-msg" aria-valuemin="0" aria-valuemax="${b}" aria-valuenow="${Math.min(b, Math.round(f))}" aria-valuetext="${n(f)} of ${n(b)}">
+        <div class="tiers__fill" style="transform:scaleX(${z / 100})"></div>
+        ${o.map((R) => `<span class="tiers__node${f >= R.at ? " is-on" : ""}" style="left:${R.at / b * 100}%">${R.gift ? `<span class="tiers__dot tiers__dot--gift">${R.gift.thumb}</span>` : '<span class="tiers__dot"></span>'}<span class="tiers__lbl">${R.short}<em>${n(R.at)}</em></span></span>`).join("")}
       </div>`;
   }
-  const M = (r, o) => `<button class="btn btn--ghost btn--sm" type="button" data-offer-add="${x(r.handle)}"><span>${o || `Add · ${n(r.price)}`}</span><span class="sr-only">, ${x(r.title)}</span></button>`, z = (r, o, m) => `<div class="addon"><span class="addon__img">${r.thumb}</span><div class="addon__txt"><strong>${x(r.title)}</strong><span>${x(o || r.line || "")}</span></div>${M(r, m)}</div>`, y = (r, o) => {
-    const m = t.get(r);
-    return m && m.available !== !1 && !$(o, r) ? m : null;
+  const $ = (i, o) => `<button class="btn btn--ghost btn--sm" type="button" data-offer-add="${_(i.handle)}"><span>${o || `Add · ${n(i.price)}`}</span><span class="sr-only">, ${_(i.title)}</span></button>`, O = (i, o, f) => `<div class="addon"><span class="addon__img">${i.thumb}</span><div class="addon__txt"><strong>${_(i.title)}</strong><span>${_(o || i.line || "")}</span></div>${$(i, f)}</div>`, F = (i, o) => {
+    const f = t.get(i);
+    return f && f.available !== !1 && !S(o, i) ? f : null;
   };
-  function _(r) {
-    if (!r.items.length) return "";
-    const o = p(r), m = O().find((T) => o < T.at), b = (a.gapHandles || []).filter((T) => T !== v?.item.handle).map((T) => y(T, r)).filter(Boolean);
-    if (m && b.length) {
-      const T = m.at - o, B = b.filter((N) => N.price >= T).sort((N, pe) => N.price - pe.price), F = (B.length ? B : b.sort((N, pe) => pe.price - N.price)).slice(0, 2);
-      return `<section class="addons" aria-label="Suggestions"><p class="addons__h">${m.gift ? `Add ${n(T)} more and the ${x(m.gift.title)} comes free. These fit:` : m.at === a.freeShipping ? `Add ${n(T)} more for free shipping. These fit:` : `${n(T)} from ${a.discountPct}% off the whole bag:`}</p>${F.map((N) => z(N)).join("")}</section>`;
+  function V(i) {
+    if (!i.items.length) return "";
+    const o = m(i), f = q().find((E) => o < E.at), b = (a.gapHandles || []).filter((E) => E !== y?.item.handle).map((E) => F(E, i)).filter(Boolean);
+    if (f && b.length) {
+      const E = f.at - o, z = b.filter((G) => G.price >= E).sort((G, me) => G.price - me.price), R = (z.length ? z : b.sort((G, me) => me.price - G.price)).slice(0, 2);
+      return `<section class="addons" aria-label="Suggestions"><p class="addons__h">${f.gift ? `Add ${n(E)} more and the ${_(f.gift.title)} comes free. These fit:` : f.at === a.freeShipping ? `Add ${n(E)} more for free shipping. These fit:` : `${n(E)} from ${a.discountPct}% off the whole bag:`}</p>${R.map((G) => O(G)).join("")}</section>`;
     }
-    const C = r.items.flatMap((T) => t.get(T.handle)?.postAdd || []).map((T) => y(T, r)).find(Boolean);
-    return C ? `<section class="addons" aria-label="Suggestion"><p class="addons__h">Completes your routine:</p>${z(C)}</section>` : "";
+    const M = i.items.flatMap((E) => t.get(E.handle)?.postAdd || []).map((E) => F(E, i)).find(Boolean);
+    return M ? `<section class="addons" aria-label="Suggestion"><p class="addons__h">Completes your routine:</p>${O(M)}</section>` : "";
   }
-  function q(r) {
-    if (!v || $(r, v.item.handle)) return "";
-    const o = v.item;
-    return `<div class="downsell" role="group" aria-label="A smaller option"><span class="downsell__img">${o.thumb}</span><p>Not ready for ${x(v.from)}? Try the <strong>${x(o.title)}</strong> for ${n(o.price)}.</p>${M(o, "Add instead")}<button class="icon-btn icon-btn--sm" type="button" data-downsell-x aria-label="Dismiss suggestion">${ne("close")}</button></div>`;
+  function B(i) {
+    if (!y || S(i, y.item.handle)) return "";
+    const o = y.item;
+    return `<div class="downsell" role="group" aria-label="A smaller option"><span class="downsell__img">${o.thumb}</span><p>Not ready for ${_(y.from)}? Try the <strong>${_(o.title)}</strong> for ${n(o.price)}.</p>${$(o, "Add instead")}<button class="icon-btn icon-btn--sm" type="button" data-downsell-x aria-label="Dismiss suggestion">${ae("close")}</button></div>`;
   }
-  function f(r) {
-    if (!c.enabled || !r.items.length) return "";
-    const o = c.active();
+  function c(i) {
+    if (!d.enabled || !i.items.length) return "";
+    const o = d.active();
     if (o) {
-      const b = a.discountAt && p(r) >= a.discountAt;
-      return `<div class="hold" data-hold><p>Your ${o.pct}% first-order code <strong>${x(o.code)}</strong> is held for <span class="hold__t" data-hold-t>${Se(c.left())}</span>${b ? `. Your ${a.discountPct}% tier beats it, so that applies instead.` : ". It comes off at checkout."}</p></div>`;
+      const b = a.discountAt && m(i) >= a.discountAt;
+      return `<div class="hold" data-hold><p>Your ${o.pct}% first-order code <strong>${_(o.code)}</strong> is held for <span class="hold__t" data-hold-t>${Ce(d.left())}</span>${b ? `. Your ${a.discountPct}% tier beats it, so that applies instead.` : ". It comes off at checkout."}</p></div>`;
     }
-    const m = G.get(ae);
-    return m && c.ended() && Date.now() - m.exp < 30 * 6e4 ? `<div class="hold hold--ended"><p>Your first-order offer has ended. Shipping is still free over ${n(a.freeShipping)}.</p></div>` : "";
+    const f = W.get(re);
+    return f && d.ended() && Date.now() - f.exp < 30 * 6e4 ? `<div class="hold hold--ended"><p>Your first-order offer has ended. Shipping is still free over ${n(a.freeShipping)}.</p></div>` : "";
   }
-  function H(r) {
-    return `${L && r.items.length ? `<p class="gift-note">${L}</p>` : ""}${r.items.some(u) ? `<p class="gift-note">${x(t.get(d)?.title || "Your gift")} is on us while the bag stays over ${n(a.giftAt)}. If it drops below, the gift comes out.</p>` : ""}${q(r)}${f(r)}${_(r)}`;
+  function k(i) {
+    return `${L && i.items.length ? `<p class="gift-note">${L}</p>` : ""}${i.items.some(h) ? `<p class="gift-note">${_(t.get(u)?.title || "Your gift")} is on us while the bag stays over ${n(a.giftAt)}. If it drops below, the gift comes out.</p>` : ""}${B(i)}${c(i)}${V(i)}`;
   }
-  function W(r) {
-    const o = [`<div class="drawer__row"><span>Subtotal</span><strong>${n(r.subtotal)}</strong></div>`];
-    return (r.discounts || []).forEach((m) => o.push(`<div class="drawer__row drawer__row--disc"><span>${x(m.title)}</span><span>−${n(m.amount)}</span></div>`)), (r.discounts || []).length && o.push(`<div class="drawer__row drawer__row--total"><span>Total</span><strong>${n(r.total)}</strong></div>`), o.join("");
+  function P(i) {
+    const o = [`<div class="drawer__row"><span>Subtotal</span><strong>${n(i.subtotal)}</strong></div>`];
+    return (i.discounts || []).forEach((f) => o.push(`<div class="drawer__row drawer__row--disc"><span>${_(f.title)}</span><span>−${n(f.amount)}</span></div>`)), (i.discounts || []).length && o.push(`<div class="drawer__row drawer__row--total"><span>Total</span><strong>${n(i.total)}</strong></div>`), o.join("");
   }
-  let V = !1;
-  async function he(r) {
-    if (!d || !a.giftAt || V) return;
-    const o = r.items.find(u), m = p(r), b = t.get(d);
+  let H = !1;
+  async function J(i) {
+    if (!u || !a.giftAt || H) return;
+    const o = i.items.find(h), f = m(i), b = t.get(u);
     if (b) {
-      V = !0;
+      H = !0;
       try {
-        m >= a.giftAt && !o && r.items.length && le.get("dt-gift-declined") !== "1" ? (L = "", await e.add([{ handle: d, variantId: b.variantId, qty: 1, properties: { _gift: "yes" } }], { silent: !0 }), h(`${b.title} added free. Your bag is over ${n(a.giftAt)}.`)) : o && (m < a.giftAt || !r.items.some((C) => !u(C))) ? (L = r.items.some((C) => !u(C)) ? `The free ${x(b.title)} came out: your bag is under ${n(a.giftAt)} now.` : "", await e.setQty(o.key, 0, { silent: !0 }), h(`Free gift removed. Your bag is under ${n(a.giftAt)}.`)) : o && o.qty > 1 && await e.setQty(o.key, 1, { silent: !0 });
+        f >= a.giftAt && !o && i.items.length && le.get("dt-gift-declined") !== "1" ? (L = "", await e.add([{ handle: u, variantId: b.variantId, qty: 1, properties: { _gift: "yes" } }], { silent: !0 }), p(`${b.title} added free. Your bag is over ${n(a.giftAt)}.`)) : o && (f < a.giftAt || !i.items.some((M) => !h(M))) ? (L = i.items.some((M) => !h(M)) ? `The free ${_(b.title)} came out: your bag is under ${n(a.giftAt)} now.` : "", await e.setQty(o.key, 0, { silent: !0 }), p(`Free gift removed. Your bag is under ${n(a.giftAt)}.`)) : o && o.qty > 1 && await e.setQty(o.key, 1, { silent: !0 });
       } finally {
-        V = !1;
+        H = !1;
       }
     }
   }
-  const E = D("#added-sheet");
-  let ie = null;
-  const J = (r) => {
-    D("[data-sheet-bag]", E).textContent = `View bag (${r.count})`, D("[data-sheet-checkout]", E).textContent = `Check out · ${n(r.total ?? r.subtotal)}`;
+  const x = D("#added-sheet");
+  let Y = null;
+  const ie = (i) => {
+    D("[data-sheet-bag]", x).textContent = `View bag (${i.count})`, D("[data-sheet-checkout]", x).textContent = `Check out · ${n(i.total ?? i.subtotal)}`;
   };
-  function Y() {
-    !E || E.hidden || (E.classList.remove("is-on"), setTimeout(() => {
-      E.hidden = !0;
-    }, de() ? 0 : 200), ie?.focus?.());
+  function U() {
+    !x || x.hidden || (x.classList.remove("is-on"), setTimeout(() => {
+      x.hidden = !0;
+    }, de() ? 0 : 200), Y?.focus?.());
   }
-  function ue(r, o) {
-    if (!E) return !1;
-    const b = (t.get(r.handle)?.postAdd || []).map((C) => y(C, o)).find(Boolean);
-    return ie = r.trigger || document.activeElement, D("[data-sheet-title]", E).textContent = `${r.label || "Item"} is in your bag.`, D("[data-sheet-body]", E).innerHTML = b ? `<p class="sheet__lead">${b.handle === "oat-milk-cleanser" ? "Most people start with the cleanser, so the serum has clean skin to work on." : `It pairs with the ${x(b.title.replace(/^The /, ""))}.`}</p>${z(b, b.line, `Add for ${n(b.price)}`)}` : "", J(o), E.hidden = !1, requestAnimationFrame(() => E.classList.add("is-on")), D("[data-sheet-title]", E).focus({ preventScroll: !0 }), h(`${r.label || "Item"} added to bag. ${b ? `Suggested: ${b.title}, ${n(b.price)}.` : ""}`), !0;
+  function ue(i, o) {
+    if (!x) return !1;
+    const b = (t.get(i.handle)?.postAdd || []).map((M) => F(M, o)).find(Boolean);
+    return Y = i.trigger || document.activeElement, D("[data-sheet-title]", x).textContent = `${i.label || "Item"} is in your bag.`, D("[data-sheet-body]", x).innerHTML = b ? `<p class="sheet__lead">${b.handle === "oat-milk-cleanser" ? "Most people start with the cleanser, so the serum has clean skin to work on." : `It pairs with the ${_(b.title.replace(/^The /, ""))}.`}</p>${O(b, b.line, `Add for ${n(b.price)}`)}` : "", ie(o), x.hidden = !1, requestAnimationFrame(() => x.classList.add("is-on")), D("[data-sheet-title]", x).focus({ preventScroll: !0 }), p(`${i.label || "Item"} added to bag. ${b ? `Suggested: ${b.title}, ${n(b.price)}.` : ""}`), !0;
   }
-  E?.addEventListener("click", (r) => {
-    r.target.closest("[data-sheet-close]") && Y(), r.target.closest("[data-sheet-bag]") && (Y(), i().open()), r.target.closest("[data-sheet-checkout]") && (Y(), s());
-  }), document.addEventListener("keydown", (r) => {
-    r.key === "Escape" && E && !E.hidden && Y();
-  }), document.addEventListener("click", async (r) => {
-    const o = r.target.closest("[data-offer-add]");
+  x?.addEventListener("click", (i) => {
+    i.target.closest("[data-sheet-close]") && U(), i.target.closest("[data-sheet-bag]") && (U(), s().open()), i.target.closest("[data-sheet-checkout]") && (U(), r());
+  }), document.addEventListener("keydown", (i) => {
+    i.key === "Escape" && x && !x.hidden && U();
+  }), document.addEventListener("click", async (i) => {
+    const o = i.target.closest("[data-offer-add]");
     if (o) {
-      const m = t.get(o.dataset.offerAdd);
-      if (!m) return;
+      const f = t.get(o.dataset.offerAdd);
+      if (!f) return;
       o.disabled = !0;
       const b = !!o.closest("#added-sheet");
       o.closest("#exit-offer")?.close();
       try {
-        if (await e.add([{ handle: m.handle, variantId: m.variantId, qty: 1 }], { label: m.title, silent: b }), v = null, b) {
-          const C = await e.get();
-          D("[data-sheet-body]", E).innerHTML = `<p class="sheet__lead">${ne("check")} ${x(m.title)} added too.</p>`, J(C), h(`${m.title} added to bag.`);
+        if (await e.add([{ handle: f.handle, variantId: f.variantId, qty: 1 }], { label: f.title, silent: b }), y = null, b) {
+          const M = await e.get();
+          D("[data-sheet-body]", x).innerHTML = `<p class="sheet__lead">${ae("check")} ${_(f.title)} added too.</p>`, ie(M), p(`${f.title} added to bag.`);
         }
       } finally {
         o.disabled = !1;
       }
     }
-    r.target.closest("[data-downsell-x]") && (v = null, i().render(S), h("Suggestion dismissed"));
+    i.target.closest("[data-downsell-x]") && (y = null, s().render(C), p("Suggestion dismissed"));
   });
-  function re(r) {
-    if (u(r)) {
+  function he(i) {
+    if (h(i)) {
       le.set("dt-gift-declined", "1");
       return;
     }
-    const o = t.get(r.handle), m = o?.downsell || (o?.price > 30 ? a.trialHandle : ""), b = m && m !== r.handle ? t.get(m) : null;
-    v = b && b.available !== !1 ? { from: o?.includes?.length ? `the full ${o.title.replace(/^The /, "").toLowerCase()}` : "a full size", item: b } : null, v && h(`Removed. A smaller option: ${b.title}, ${n(b.price)}.`);
+    const o = t.get(i.handle), f = o?.downsell || (o?.price > 30 ? a.trialHandle : ""), b = f && f !== i.handle ? t.get(f) : null;
+    y = b && b.available !== !1 ? { from: o?.includes?.length ? `the full ${o.title.replace(/^The /, "").toLowerCase()}` : "a full size", item: b } : null, y && p(`Removed. A smaller option: ${b.title}, ${n(b.price)}.`);
   }
-  let w = /* @__PURE__ */ new Set();
+  let oe = /* @__PURE__ */ new Set();
   setInterval(() => {
-    const r = c.active();
-    if (document.querySelectorAll("[data-hold-t]").forEach((m) => {
-      m.textContent = Se(c.left());
-    }), !r) {
-      const m = G.get(ae);
-      m && !m.ended && (c.end(), h(`Your first-order code has ended. Shipping is still free over ${n(a.freeShipping)}.`), e.setDiscount?.("").then(() => e.refresh?.()));
+    const i = d.active();
+    if (document.querySelectorAll("[data-hold-t]").forEach((f) => {
+      f.textContent = Ce(d.left());
+    }), !i) {
+      const f = W.get(re);
+      f && !f.ended && (d.end(), p(`Your first-order code has ended. Shipping is still free over ${n(a.freeShipping)}.`), e.setDiscount?.("").then(() => e.refresh?.()));
       return;
     }
-    const o = Math.ceil(c.left() / 6e4);
-    (o === 5 || o === 1) && !w.has(o) && (w.add(o), h(`${o} minute${o > 1 ? "s" : ""} left on your first-order code.`));
+    const o = Math.ceil(d.left() / 6e4);
+    (o === 5 || o === 1) && !oe.has(o) && (oe.add(o), p(`${o} minute${o > 1 ? "s" : ""} left on your first-order code.`));
   }, 1e3);
-  function R(r) {
+  function pe(i) {
     const o = D("#exit-offer");
-    if (!o || !a.exit?.enabled || !c.enabled) return;
-    const m = matchMedia("(min-width: 1024px) and (pointer: fine) and (hover: hover)"), b = Date.now() + 5e3, C = () => m.matches && Date.now() > b && !le.get("dt-exit") && !G.get(ae) && (r() || D("#cart-drawer")?.open) && !D("#checkout-dialog")?.open;
-    document.addEventListener("mouseout", (B) => {
-      B.relatedTarget || B.clientY > 0 || !C() || (le.set("dt-exit", "1"), o.showModal());
-    }), o.addEventListener("click", (B) => {
-      (B.target === o || B.target.closest("[data-exit-close]")) && o.close();
+    if (!o || !a.exit?.enabled || !d.enabled) return;
+    const f = matchMedia("(min-width: 1024px) and (pointer: fine) and (hover: hover)"), b = Date.now() + 5e3, M = () => f.matches && Date.now() > b && !le.get("dt-exit") && !W.get(re) && (i() || D("#cart-drawer")?.open) && !D("#checkout-dialog")?.open;
+    document.addEventListener("mouseout", (z) => {
+      z.relatedTarget || z.clientY > 0 || !M() || (le.set("dt-exit", "1"), o.showModal());
+    }), o.addEventListener("click", (z) => {
+      (z.target === o || z.target.closest("[data-exit-close]")) && o.close();
     });
-    const T = D("[data-exit-form]", o);
-    T?.addEventListener("submit", async (B) => {
-      if (T.dataset.native === "true") {
+    const E = D("[data-exit-form]", o);
+    E?.addEventListener("submit", async (z) => {
+      if (E.dataset.native === "true") {
         le.set("dt-exit-claim", "1");
         return;
       }
-      B.preventDefault();
-      const F = D("input[type=email]", T), ke = D("[data-exit-help]", T);
-      if (!F.checkValidity()) {
-        F.setAttribute("aria-invalid", "true"), ke.textContent = "That email looks incomplete. Try name@domain.com.", F.focus();
+      z.preventDefault();
+      const R = D("input[type=email]", E), Ae = D("[data-exit-help]", E);
+      if (!R.checkValidity()) {
+        R.setAttribute("aria-invalid", "true"), Ae.textContent = "That email looks incomplete. Try name@domain.com.", R.focus();
         return;
       }
-      F.removeAttribute("aria-invalid"), await oe(), T.hidden = !0;
-      const N = D("[data-exit-done]", o);
-      N.hidden = !1, N.focus();
+      R.removeAttribute("aria-invalid"), await K(), E.hidden = !0;
+      const G = D("[data-exit-done]", o);
+      G.hidden = !1, G.focus();
     }), D("[data-exit-done]", o)?.setAttribute("tabindex", "-1");
   }
-  async function oe() {
-    const r = c.claim();
+  async function K() {
+    const i = d.claim();
     try {
-      await e.setDiscount?.(r.code);
+      await e.setDiscount?.(i.code);
     } catch {
     }
-    await e.refresh?.(), h(`Code ${r.code} applied. Held for ${a.firstOrder.holdMinutes} minutes.`);
+    await e.refresh?.(), p(`Code ${i.code} applied. Held for ${a.firstOrder.holdMinutes} minutes.`);
   }
-  function De(r, o) {
-    const m = (G.get($e) || []).filter((C) => C !== r);
-    if (G.set($e, [r, ...m].slice(0, 8)), !o) return;
-    const b = m.map((C) => t.get(C)).filter((C) => C && !(C.tags || []).includes("gift")).slice(0, 4);
+  function v(i, o) {
+    const f = (W.get($e) || []).filter((M) => M !== i);
+    if (W.set($e, [i, ...f].slice(0, 8)), !o) return;
+    const b = f.map((M) => t.get(M)).filter((M) => M && !(M.tags || []).includes("gift")).slice(0, 4);
     if (!b.length) {
       o.hidden = !0;
       return;
     }
-    o.hidden = !1, D("[data-recent-list]", o).innerHTML = b.map((C) => `<li><a class="recent__card" href="${C.url}"><span class="recent__img">${C.thumb}</span><span class="recent__t">${x(C.title)}</span><span class="recent__p">${n(C.price)}</span></a></li>`).join("");
+    o.hidden = !1, D("[data-recent-list]", o).innerHTML = b.map((M) => `<li><a class="recent__card" href="${M.url}"><span class="recent__img">${M.thumb}</span><span class="recent__t">${_(M.title)}</span><span class="recent__p">${n(M.price)}</span></a></li>`).join("");
   }
   return {
-    hold: c,
-    isGift: u,
-    spend: p,
+    hold: d,
+    isGift: h,
+    spend: m,
     progress: g,
-    extras: H,
-    totals: W,
-    onRemove: re,
-    claim: oe,
-    exitIntent: R,
-    recent: De,
+    extras: k,
+    totals: P,
+    onRemove: he,
+    claim: K,
+    exitIntent: pe,
+    recent: v,
     // the sheet's 'View bag (n)' follows the bag, so it agrees with the header badge once the free gift lands
-    onRender(r) {
-      S = r, E && !E.hidden && J(r);
+    onRender(i) {
+      C = i, x && !x.hidden && ie(i);
     },
-    onChange(r) {
-      r.silent || he(r.cart);
+    onChange(i) {
+      i.silent || J(i.cart);
     },
-    onAdded(r) {
-      return v = null, L = "", r.source === "pdp" ? ue(r, r.cart) : !1;
+    onAdded(i) {
+      return y = null, L = "", i.source === "pdp" ? ue(i, i.cart) : !1;
     }
   };
 }
-const we = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-function et(e, { webm: t, hevc: a, webmHd: n, hevcHd: s } = {}) {
-  if (!e || (t = t || e.dataset.webm, a = a || e.dataset.hevc, n = n || e.dataset.webmHd || t, s = s || e.dataset.hevcHd || a, matchMedia("(min-width: 900px)").matches && (t = n, a = s), we() || navigator.connection?.saveData)) return;
-  const i = navigator.userAgent, c = document.createElement("video"), u = /AppleWebKit/.test(i) && !/(Chrome|Chromium|Edg|OPR|Android)\//.test(i) ? c.canPlayType('video/mp4; codecs="hvc1"') ? a : null : c.canPlayType('video/webm; codecs="vp9"') ? t : null;
-  if (!u) return;
-  const p = () => {
+const ke = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+function et(e, { webm: t, hevc: a, webmHd: n, hevcHd: r } = {}) {
+  if (!e || (t = t || e.dataset.webm, a = a || e.dataset.hevc, n = n || e.dataset.webmHd || t, r = r || e.dataset.hevcHd || a, matchMedia("(min-width: 900px)").matches && (t = n, a = r), ke() || navigator.connection?.saveData)) return;
+  const s = navigator.userAgent, d = document.createElement("video"), h = /AppleWebKit/.test(s) && !/(Chrome|Chromium|Edg|OPR|Android)\//.test(s) ? d.canPlayType('video/mp4; codecs="hvc1"') ? a : null : d.canPlayType('video/webm; codecs="vp9"') ? t : null;
+  if (!h) return;
+  const m = () => {
     const l = document.createElement("video");
-    Object.assign(l, { muted: !0, loop: !0, playsInline: !0, autoplay: !0, preload: "auto", disablePictureInPicture: !0 }), l.setAttribute("muted", ""), l.setAttribute("playsinline", ""), l.setAttribute("aria-hidden", "true"), l.width = 640, l.height = 800, l.className = "hero__video", l.src = u, l.addEventListener("playing", () => e.classList.add("is-playing"), { once: !0 }), e.querySelector(".hero__poster").after(l);
-    let h = !0;
-    const S = () => h && !document.hidden ? l.play().catch(() => {
+    Object.assign(l, { muted: !0, loop: !0, playsInline: !0, autoplay: !0, preload: "auto", disablePictureInPicture: !0 }), l.setAttribute("muted", ""), l.setAttribute("playsinline", ""), l.setAttribute("aria-hidden", "true"), l.width = 640, l.height = 800, l.className = "hero__video", l.src = h, l.addEventListener("playing", () => e.classList.add("is-playing"), { once: !0 }), e.querySelector(".hero__poster").after(l);
+    let p = !0;
+    const C = () => p && !document.hidden ? l.play().catch(() => {
     }) : l.pause();
-    new IntersectionObserver(([v]) => {
-      h = v.isIntersecting, S();
-    }).observe(e), document.addEventListener("visibilitychange", S);
-  }, $ = () => "requestIdleCallback" in window ? requestIdleCallback(p, { timeout: 1500 }) : setTimeout(p, 300);
-  document.readyState === "complete" ? $() : addEventListener("load", $, { once: !0 });
+    new IntersectionObserver(([y]) => {
+      p = y.isIntersecting, C();
+    }).observe(e), document.addEventListener("visibilitychange", C);
+  }, S = () => "requestIdleCallback" in window ? requestIdleCallback(m, { timeout: 1500 }) : setTimeout(m, 300);
+  document.readyState === "complete" ? S() : addEventListener("load", S, { once: !0 });
 }
 function tt(e) {
   const t = e?.querySelector(".hero__em");
-  if (!t || we() || !matchMedia("(min-width: 900px)").matches) return;
+  if (!t || ke() || !matchMedia("(min-width: 900px)").matches) return;
   let a = 0, n = null;
-  const s = () => {
+  const r = () => {
     a = 0;
-    const i = (Math.min(1, Math.max(0, scrollY / e.offsetHeight)) * -24).toFixed(1);
-    i !== n && (n = i, t.style.setProperty("--py", `${i}px`));
+    const s = (Math.min(1, Math.max(0, scrollY / e.offsetHeight)) * -24).toFixed(1);
+    s !== n && (n = s, t.style.setProperty("--py", `${s}px`));
   };
   addEventListener("scroll", () => {
-    a || (a = requestAnimationFrame(s));
+    a || (a = requestAnimationFrame(r));
   }, { passive: !0 });
 }
 function nt(e) {
   const t = e?.querySelector("[data-routine-media]");
   if (!t) return;
-  const a = [...t.querySelectorAll("[data-step-img]")], n = t.querySelector("[data-step-cap]"), s = [...e.querySelectorAll("[data-step]")], i = e.querySelector(".routine__grid"), c = ["Morning and night", "01 · the cleanser, a gel-cream", "02 · the serum, like water", "03 · the cream, cushiony"];
-  new IntersectionObserver(([l], h) => {
-    l.isIntersecting && (h.disconnect(), a.forEach((S) => {
-      const v = S.tagName === "IMG" ? S : S.querySelector("img");
-      v && (v.loading = "eager");
+  const a = [...t.querySelectorAll("[data-step-img]")], n = t.querySelector("[data-step-cap]"), r = [...e.querySelectorAll("[data-step]")], s = e.querySelector(".routine__grid"), d = ["Morning and night", "01 · the cleanser, a gel-cream", "02 · the serum, like water", "03 · the cream, cushiony"];
+  new IntersectionObserver(([l], p) => {
+    l.isIntersecting && (p.disconnect(), a.forEach((C) => {
+      const y = C.tagName === "IMG" ? C : C.querySelector("img");
+      y && (y.loading = "eager");
     }));
   }, { rootMargin: "100% 0px" }).observe(e);
-  let d = 0;
-  const u = (l) => {
-    l !== d && (d = l, a.forEach((h) => h.classList.toggle("is-on", +h.dataset.stepImg === l)), s.forEach((h) => h.classList.toggle("is-on", +h.dataset.step === l)), i?.classList.toggle("is-reading", l > 0), n && (n.textContent = c[l] || c[0]));
-  }, p = /* @__PURE__ */ new Map(), $ = new IntersectionObserver((l) => {
-    l.forEach((S) => p.set(S.target, S.isIntersecting));
-    const h = s.filter((S) => p.get(S));
-    h.length ? u(+h[h.length - 1].dataset.step) : s[0].getBoundingClientRect().top > innerHeight / 2 && u(0);
+  let u = 0;
+  const h = (l) => {
+    l !== u && (u = l, a.forEach((p) => p.classList.toggle("is-on", +p.dataset.stepImg === l)), r.forEach((p) => p.classList.toggle("is-on", +p.dataset.step === l)), s?.classList.toggle("is-reading", l > 0), n && (n.textContent = d[l] || d[0]));
+  }, m = /* @__PURE__ */ new Map(), S = new IntersectionObserver((l) => {
+    l.forEach((C) => m.set(C.target, C.isIntersecting));
+    const p = r.filter((C) => m.get(C));
+    p.length ? h(+p[p.length - 1].dataset.step) : r[0].getBoundingClientRect().top > innerHeight / 2 && h(0);
   }, { rootMargin: "-42% 0px -42% 0px" });
-  s.forEach((l) => $.observe(l));
+  r.forEach((l) => S.observe(l));
 }
 function at(e) {
   const t = [...e?.querySelectorAll("[data-to]") || []].filter((n) => n.dataset.to !== "" && !Number.isNaN(+n.dataset.to));
-  if (!t.length || we()) return;
-  const a = (n, s) => {
-    const i = Math.round(s);
-    n.textContent = `${i < 0 ? "−" : n.dataset.prefix || ""}${Math.abs(i)}${n.dataset.suffix || ""}`;
+  if (!t.length || ke()) return;
+  const a = (n, r) => {
+    const s = Math.round(r);
+    n.textContent = `${s < 0 ? "−" : n.dataset.prefix || ""}${Math.abs(s)}${n.dataset.suffix || ""}`;
   };
-  t.forEach((n) => a(n, 0)), new IntersectionObserver(([n], s) => {
+  t.forEach((n) => a(n, 0)), new IntersectionObserver(([n], r) => {
     if (!n.isIntersecting) return;
-    s.disconnect();
-    const i = performance.now(), c = 1300, d = (u) => {
-      const p = Math.min(1, (u - i) / c), $ = 1 - (1 - p) ** 3;
-      t.forEach((l, h) => a(l, +l.dataset.to * Math.min(1, $ * (1 + h * 0.04)))), p < 1 ? requestAnimationFrame(d) : t.forEach((l) => a(l, +l.dataset.to));
+    r.disconnect();
+    const s = performance.now(), d = 1300, u = (h) => {
+      const m = Math.min(1, (h - s) / d), S = 1 - (1 - m) ** 3;
+      t.forEach((l, p) => a(l, +l.dataset.to * Math.min(1, S * (1 + p * 0.04)))), m < 1 ? requestAnimationFrame(u) : t.forEach((l) => a(l, +l.dataset.to));
     };
-    requestAnimationFrame(d);
+    requestAnimationFrame(u);
   }, { threshold: 0.35 }).observe(e);
 }
-const k = (e, t = document) => t.querySelector(e), P = (e, t = document) => [...t.querySelectorAll(e)], I = window.DewTheme || {}, X = (e) => `$${(+e).toFixed(2).replace(/\.00$/, "")}`, se = Xe();
-xe(I.cutoff);
-const Te = () => {
-  const e = Ge();
+const w = (e, t = document) => t.querySelector(e), T = (e, t = document) => [...t.querySelectorAll(e)], I = window.DewTheme || {}, X = (e) => `$${(+e).toFixed(2).replace(/\.00$/, "")}`, se = Xe();
+Ee(I.cutoff);
+const Pe = () => {
+  const e = je();
   return { ...e, left: e.minsLeft != null ? We(e.minsLeft) : null };
 };
 document.documentElement.classList.add("js");
 Fe();
-He();
+ze();
 Oe();
 const ce = {};
 try {
-  JSON.parse(k("#dew-catalog")?.textContent || "[]").filter(Boolean).forEach((e) => {
+  JSON.parse(w("#dew-catalog")?.textContent || "[]").filter(Boolean).forEach((e) => {
     const t = (a) => (Array.isArray(a) ? a : String(a || "").split(",")).map((n) => n.trim()).filter(Boolean);
     ce[e.handle] = { ...e, postAdd: t(e.postAdd), includes: t(e.includes), thumb: e.img ? `<img src="${e.img}" alt="" width="60" height="75" loading="lazy">` : "" };
   });
 } catch {
 }
-const st = { get: (e) => ce[e] || null }, Pe = () => {
-  const e = U.hold.active();
+const rt = { get: (e) => ce[e] || null }, Le = () => {
+  const e = N.hold.active();
   location.href = `${I.routes?.root || "/"}checkout${e ? `?discount=${encodeURIComponent(e.code)}` : ""}`;
 };
-let Le;
-const U = Ke({
+let qe;
+const N = Ke({
   cart: se,
-  catalog: st,
+  catalog: rt,
   money: X,
-  checkout: Pe,
-  drawer: () => Le,
+  checkout: Le,
+  drawer: () => qe,
   cfg: { freeShipping: I.freeShipping ?? 60, giftHandle: I.giftHandle, giftAt: I.giftAt, discountAt: I.discountAt, discountPct: I.discountPct, gapHandles: I.gapHandles || [], trialHandle: I.trialHandle, firstOrder: I.firstOrder || {}, exit: I.exit || {} }
 });
-Le = Be(se, {
+qe = He(se, {
   freeShipping: I.freeShipping ?? 60,
-  estimate: Te,
+  estimate: Pe,
   shopUrl: I.routes?.all || "/collections/all",
   quizUrl: I.routes?.quiz || "/pages/skin-quiz",
   thumb: (e) => e.image ? `<img src="${e.image}${e.image.includes("?") ? "&" : "?"}width=160" alt="" width="64" height="80" loading="lazy">` : "",
-  progress: U.progress,
-  extras: U.extras,
-  totals: U.totals,
-  onRemove: U.onRemove,
-  onRender: U.onRender,
-  onChange: U.onChange,
-  onAdded: U.onAdded
+  progress: N.progress,
+  extras: N.extras,
+  totals: N.totals,
+  onRemove: N.onRemove,
+  onRender: N.onRender,
+  onChange: N.onChange,
+  onAdded: N.onAdded
 });
-P("[data-checkout]").forEach((e) => e.addEventListener("click", Pe));
-U.exitIntent(() => ["product", "cart"].includes(I.template));
-k("#exit-offer [data-exit-success]") && sessionStorage.getItem("dt-exit-claim") === "1" && (sessionStorage.removeItem("dt-exit-claim"), U.claim().then(() => {
-  const e = k("#exit-offer");
-  k("[data-exit-form]", e).hidden = !0, k("[data-exit-done]", e).hidden = !1, e.showModal(), k("[data-exit-done]", e).focus();
+T("[data-checkout]").forEach((e) => e.addEventListener("click", Le));
+N.exitIntent(() => ["product", "cart"].includes(I.template));
+w("#exit-offer [data-exit-success]") && sessionStorage.getItem("dt-exit-claim") === "1" && (sessionStorage.removeItem("dt-exit-claim"), N.claim().then(() => {
+  const e = w("#exit-offer");
+  w("[data-exit-form]", e).hidden = !0, w("[data-exit-done]", e).hidden = !1, e.showModal(), w("[data-exit-done]", e).focus();
 }));
 Ue();
-ze();
-et(k("[data-hero-stage]"));
-tt(k(".hero"));
-nt(k("#routine"));
-at(k("[data-count]"));
-const qe = new IntersectionObserver((e) => e.forEach((t) => {
-  t.isIntersecting && (t.target.classList.add("is-in"), qe.unobserve(t.target));
+Be();
+et(w("[data-hero-stage]"));
+tt(w(".hero"));
+nt(w("#routine"));
+at(w("[data-count]"));
+const De = new IntersectionObserver((e) => e.forEach((t) => {
+  t.isIntersecting && (t.target.classList.add("is-in"), De.unobserve(t.target));
 }), { rootMargin: "0px 0px -10% 0px" });
-P(".reveal").forEach((e) => qe.observe(e));
-P("[data-add-bundle]").forEach((e) => e.addEventListener("click", async () => {
+T(".reveal").forEach((e) => De.observe(e));
+T("[data-add-bundle]").forEach((e) => e.addEventListener("click", async () => {
   const t = e.textContent;
   if (e.getAttribute("aria-disabled") !== "true") {
     e.setAttribute("aria-disabled", "true"), e.textContent = "Adding…";
@@ -818,141 +832,141 @@ document.addEventListener("click", async (e) => {
     t.removeAttribute("aria-disabled");
   }
 });
-P("[data-carousel-root]").forEach(Ze);
-P("[data-reviews-root]").forEach((e) => {
-  const t = { type: "All", concern: "All", photo: !1, all: !1 }, a = P(".review", e), n = k("[data-rev-count]", e), s = k("[data-more-reviews]", e), i = () => {
-    let c = 0, d = 0;
-    a.forEach((p) => {
-      const $ = (t.type === "All" || p.dataset.type === t.type) && (t.concern === "All" || p.dataset.concern === t.concern) && (!t.photo || p.dataset.photo === "true");
-      $ && d++;
-      const l = $ && (t.all || c < 3);
-      l && c++, p.hidden = !l;
+T("[data-carousel-root]").forEach(Ze);
+T("[data-reviews-root]").forEach((e) => {
+  const t = { type: "All", concern: "All", photo: !1, all: !1 }, a = T(".review", e), n = w("[data-rev-count]", e), r = w("[data-more-reviews]", e), s = () => {
+    let d = 0, u = 0;
+    a.forEach((m) => {
+      const S = (t.type === "All" || m.dataset.type === t.type) && (t.concern === "All" || m.dataset.concern === t.concern) && (!t.photo || m.dataset.photo === "true");
+      S && u++;
+      const l = S && (t.all || d < 3);
+      l && d++, m.hidden = !l;
     });
-    const u = t.type !== "All" || t.concern !== "All" || t.photo;
-    n && (n.textContent = u ? `${d} of the ${a.length} most helpful match` : `The ${a.length} most helpful reviews`), s && (s.hidden = t.all || d <= 3, s.textContent = `Read all ${d} ${u ? "matching " : ""}reviews`), k("[data-rev-empty]", e).hidden = d > 0;
+    const h = t.type !== "All" || t.concern !== "All" || t.photo;
+    n && (n.textContent = h ? `${u} of the ${a.length} most helpful match` : `The ${a.length} most helpful reviews`), r && (r.hidden = t.all || u <= 3, r.textContent = `Read all ${u} ${h ? "matching " : ""}reviews`), w("[data-rev-empty]", e).hidden = u > 0;
   };
-  P("[data-filter]", e).forEach((c) => {
-    const d = (u) => {
-      P("button", c).forEach((p) => {
-        p.setAttribute("aria-checked", p === u), p.tabIndex = p === u ? 0 : -1;
-      }), t[c.dataset.filter] = u.dataset.v, i();
+  T("[data-filter]", e).forEach((d) => {
+    const u = (h) => {
+      T("button", d).forEach((m) => {
+        m.setAttribute("aria-checked", m === h), m.tabIndex = m === h ? 0 : -1;
+      }), t[d.dataset.filter] = h.dataset.v, s();
     };
-    c.addEventListener("click", (u) => {
-      const p = u.target.closest("button");
-      p && d(p);
-    }), c.addEventListener("keydown", (u) => {
-      const p = P("button", c), $ = p.indexOf(document.activeElement);
-      if (["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].includes(u.key)) {
-        u.preventDefault();
-        const l = p[($ + (u.key === "ArrowRight" || u.key === "ArrowDown" ? 1 : p.length - 1)) % p.length];
-        d(l), l.focus();
+    d.addEventListener("click", (h) => {
+      const m = h.target.closest("button");
+      m && u(m);
+    }), d.addEventListener("keydown", (h) => {
+      const m = T("button", d), S = m.indexOf(document.activeElement);
+      if (["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].includes(h.key)) {
+        h.preventDefault();
+        const l = m[(S + (h.key === "ArrowRight" || h.key === "ArrowDown" ? 1 : m.length - 1)) % m.length];
+        u(l), l.focus();
       }
     });
-  }), k("[data-filter-photo]", e)?.addEventListener("change", (c) => {
-    t.photo = c.target.checked, i();
-  }), s?.addEventListener("click", () => {
-    t.all = !0, i();
-  }), i();
+  }), w("[data-filter-photo]", e)?.addEventListener("change", (d) => {
+    t.photo = d.target.checked, s();
+  }), r?.addEventListener("click", () => {
+    t.all = !0, s();
+  }), s();
 });
-P("[data-product-form]").forEach((e) => {
-  const t = k("[data-price]"), a = k("[name=quantity]", e), n = k("[data-atc]", e);
+T("[data-product-form]").forEach((e) => {
+  const t = w("[data-price]"), a = w("[name=quantity]", e), n = w("[data-atc]", e);
   if (!n) return;
-  const s = k("[data-sticky]"), i = +(e.dataset.subDiscount || 0) / 100, c = () => k("[name=id]:checked", e) || k("[name=id]", e), d = () => k("[name=selling_plan]:checked", e), u = () => {
-    const l = c(), h = +l.dataset.price / 100, S = l.dataset.compare ? +l.dataset.compare / 100 : null, v = d() && d().value, L = v ? h * (1 - i) : h;
-    t.innerHTML = `<span>${X(L)}</span>${v || S ? `<s><span class="sr-only">Regular price </span>${X(v ? h : S)}</s>` : ""}`, n.textContent = l.dataset.available === "false" ? "Sold out" : `Add to bag · ${X(L * +a.value)}`, n.disabled = l.dataset.available === "false", P("[data-plan-price]", e).forEach((g) => {
-      g.textContent = X(g.dataset.planPrice === "sub" ? h * (1 - i) : h);
+  const r = w("[data-sticky]"), s = +(e.dataset.subDiscount || 0) / 100, d = () => w("[name=id]:checked", e) || w("[name=id]", e), u = () => w("[name=selling_plan]:checked", e), h = () => {
+    const l = d(), p = +l.dataset.price / 100, C = l.dataset.compare ? +l.dataset.compare / 100 : null, y = u() && u().value, L = y ? p * (1 - s) : p;
+    t.innerHTML = `<span>${X(L)}</span>${y || C ? `<s><span class="sr-only">Regular price </span>${X(y ? p : C)}</s>` : ""}`, n.textContent = l.dataset.available === "false" ? "Sold out" : `Add to bag · ${X(L * +a.value)}`, n.disabled = l.dataset.available === "false", T("[data-plan-price]", e).forEach((g) => {
+      g.textContent = X(g.dataset.planPrice === "sub" ? p * (1 - s) : p);
     });
-    const O = k("[data-stock]");
-    if (O) {
+    const q = w("[data-stock]");
+    if (q) {
       const g = +l.dataset.stock;
-      O.hidden = !(g > 0 && g <= +(e.dataset.lowStock || I.lowStock || 30)), O.textContent = `Only ${g} left from this batch.`;
+      q.hidden = !(g > 0 && g <= +(e.dataset.lowStock || I.lowStock || 30)), q.textContent = `Only ${g} left from this batch.`;
     }
-    s && (k("[data-sticky-btn]", s).textContent = `Add · ${X(L)}`);
+    r && (w("[data-sticky-btn]", r).textContent = `Add · ${X(L)}`);
   };
-  e.addEventListener("change", u), k(".stepper", e)?.addEventListener("click", (l) => {
-    const h = l.target.closest("[data-q]");
-    h && (a.value = Math.min(9, Math.max(1, +a.value + +h.dataset.q)), u());
+  e.addEventListener("change", h), w(".stepper", e)?.addEventListener("click", (l) => {
+    const p = l.target.closest("[data-q]");
+    p && (a.value = Math.min(9, Math.max(1, +a.value + +p.dataset.q)), h());
   });
-  const p = async (l) => {
+  const m = async (l) => {
     l?.preventDefault(), n.disabled = !0;
     try {
-      const h = d();
-      await se.add([{ variantId: +c().value, qty: +a.value, plan: h && h.value ? +h.value : null }], { label: e.dataset.title, source: "pdp", handle: e.dataset.handle, trigger: n });
-    } catch (h) {
-      n.textContent = h.message;
+      const p = u();
+      await se.add([{ variantId: +d().value, qty: +a.value, plan: p && p.value ? +p.value : null }], { label: e.dataset.title, source: "pdp", handle: e.dataset.handle, trigger: n });
+    } catch (p) {
+      n.textContent = p.message;
     }
     n.disabled = !1;
   };
-  e.addEventListener("submit", p), s && (k("[data-sticky-btn]", s).addEventListener("click", p), new IntersectionObserver(([l]) => {
-    const h = !l.isIntersecting && l.boundingClientRect.top < 0;
-    s.classList.toggle("is-on", h), s.setAttribute("aria-hidden", !h), k("[data-sticky-btn]", s).tabIndex = h ? 0 : -1;
-  }).observe(k("[data-buy-row]", e))), u();
-  const $ = e.dataset.handle;
-  $ && e.dataset.postAdd && ce[$] && !ce[$].postAdd.length && (ce[$].postAdd = e.dataset.postAdd.split(",").map((l) => l.trim())), U.recent($, k("[data-recent]"));
+  e.addEventListener("submit", m), r && (w("[data-sticky-btn]", r).addEventListener("click", m), new IntersectionObserver(([l]) => {
+    const p = !l.isIntersecting && l.boundingClientRect.top < 0;
+    r.classList.toggle("is-on", p), r.setAttribute("aria-hidden", !p), w("[data-sticky-btn]", r).tabIndex = p ? 0 : -1;
+  }).observe(w("[data-buy-row]", e))), h();
+  const S = e.dataset.handle;
+  S && e.dataset.postAdd && ce[S] && !ce[S].postAdd.length && (ce[S].postAdd = e.dataset.postAdd.split(",").map((l) => l.trim())), N.recent(S, w("[data-recent]"));
 });
-P("[data-recs-url]").forEach(async (e) => {
+T("[data-recs-url]").forEach(async (e) => {
   const t = e.closest("[data-complete]");
   for (const a of ["complementary", "related"])
     try {
-      const n = await fetch(`${e.dataset.recsUrl}&intent=${a}`).then((i) => i.ok ? i.text() : ""), s = new DOMParser().parseFromString(n, "text/html").querySelector(".complete__list");
-      if (s && s.children.length) {
-        e.replaceWith(s);
+      const n = await fetch(`${e.dataset.recsUrl}&intent=${a}`).then((s) => s.ok ? s.text() : ""), r = new DOMParser().parseFromString(n, "text/html").querySelector(".complete__list");
+      if (r && r.children.length) {
+        e.replaceWith(r);
         return;
       }
     } catch {
     }
   t && (t.hidden = !0);
 });
-P("[data-eta]").forEach((e) => {
+T("[data-eta]").forEach((e) => {
   const t = () => {
-    const a = Te();
-    k("[data-eta-text]", e).innerHTML = `${a.left ? `Order in the next <strong>${a.left}</strong> for dispatch today.` : `Ships ${a.ship}.`} <span class="muted">Arrives by ${a.arrive}.</span>`, P("[data-eta-date]").forEach((n) => {
+    const a = Pe();
+    w("[data-eta-text]", e).innerHTML = `${a.left ? `Order in the next <strong>${a.left}</strong> for dispatch today.` : `Ships ${a.ship}.`} <span class="muted">Arrives by ${a.arrive}.</span>`, T("[data-eta-date]").forEach((n) => {
       n.textContent = a.arrive;
     });
   };
   t(), setInterval(t, 6e4);
 });
-P("[data-quiz-root]").forEach((e) => {
-  const t = JSON.parse(k("[data-quiz-products]", e).textContent), a = { "oat-milk-cleanser": ["tube", "#B9C3AE", 1, "Cleanse"], "ceramide-serum": ["dropper", "#B7C6CF", 2, "Repair"], "barrier-cream": ["jar", "#D9C7AE", 3, "Seal"], "spf-40-fluid": ["fluid", "#E8BE9C", 3, "Protect"], "overnight-mask": ["jar", "#C7BACB", 0, "Reset"], "the-routine": ["jar", "#E9DDD3", 0, "Bundle"] };
+T("[data-quiz-root]").forEach((e) => {
+  const t = JSON.parse(w("[data-quiz-products]", e).textContent), a = { "oat-milk-cleanser": ["tube", "#B9C3AE", 1, "Cleanse"], "ceramide-serum": ["dropper", "#B7C6CF", 2, "Repair"], "barrier-cream": ["jar", "#D9C7AE", 3, "Seal"], "spf-40-fluid": ["fluid", "#E8BE9C", 3, "Protect"], "overnight-mask": ["jar", "#C7BACB", 0, "Reset"], "the-routine": ["jar", "#E9DDD3", 0, "Bundle"] };
   Object.values(t.products).forEach((n) => {
-    const s = a[n.handle];
-    s && (n.shape || (n.shape = s[0]), n.tint || (n.tint = s[1]), n.step || (n.step = s[2]), n.stepName || (n.stepName = s[3])), n.tagline || (n.tagline = "");
+    const r = a[n.handle];
+    r && (n.shape || (n.shape = r[0]), n.tint || (n.tint = r[1]), n.step || (n.step = r[2]), n.stepName || (n.stepName = r[3])), n.tagline || (n.tagline = "");
   }), Qe(e, { byHandle: t.products, cart: se, money: X, routinePrice: t.routinePrice, routineCompare: t.routineCompare, url: (n) => `${I.routes?.root || "/"}products/${n}` });
 });
-P("[data-cart-form] .stepper").forEach((e) => e.addEventListener("click", (t) => {
+T("[data-cart-form] .stepper").forEach((e) => e.addEventListener("click", (t) => {
   const a = t.target.closest("[data-q]");
   if (!a) return;
-  const n = k("input", e);
+  const n = w("input", e);
   n.value = Math.max(0, +n.value + +a.dataset.q), e.closest("form").requestSubmit();
 }));
-P(".pdp__gallery").forEach((e) => {
-  const t = k("[data-thumbs]", e);
+T(".pdp__gallery").forEach((e) => {
+  const t = w("[data-thumbs]", e);
   if (!t) return;
   let a = 0;
-  const n = (c) => {
-    const d = P("button", t);
-    a = (c + d.length) % d.length, d.forEach((u, p) => {
-      u.setAttribute("aria-selected", p === a), u.tabIndex = p === a ? 0 : -1;
-    }), P(".slide", e).forEach((u, p) => u.classList.toggle("is-on", p === a));
+  const n = (d) => {
+    const u = T("button", t);
+    a = (d + u.length) % u.length, u.forEach((h, m) => {
+      h.setAttribute("aria-selected", m === a), h.tabIndex = m === a ? 0 : -1;
+    }), T(".slide", e).forEach((h, m) => h.classList.toggle("is-on", m === a));
   };
-  t.addEventListener("click", (c) => {
-    const d = c.target.closest("button");
-    d && n(P("button", t).indexOf(d));
-  }), t.addEventListener("keydown", (c) => {
-    const d = P("button", t), u = d.indexOf(document.activeElement);
-    if (["ArrowDown", "ArrowRight", "ArrowUp", "ArrowLeft"].includes(c.key)) {
-      c.preventDefault();
-      const p = (u + (c.key === "ArrowDown" || c.key === "ArrowRight" ? 1 : d.length - 1)) % d.length;
-      n(p), d[p].focus();
+  t.addEventListener("click", (d) => {
+    const u = d.target.closest("button");
+    u && n(T("button", t).indexOf(u));
+  }), t.addEventListener("keydown", (d) => {
+    const u = T("button", t), h = u.indexOf(document.activeElement);
+    if (["ArrowDown", "ArrowRight", "ArrowUp", "ArrowLeft"].includes(d.key)) {
+      d.preventDefault();
+      const m = (h + (d.key === "ArrowDown" || d.key === "ArrowRight" ? 1 : u.length - 1)) % u.length;
+      n(m), u[m].focus();
     }
-  }), k("[data-gal-prev]", e)?.addEventListener("click", () => n(a - 1)), k("[data-gal-next]", e)?.addEventListener("click", () => n(a + 1));
-  const s = k(".slides", e);
-  let i = null;
-  s?.addEventListener("touchstart", (c) => {
-    i = c.touches[0].clientX;
-  }, { passive: !0 }), s?.addEventListener("touchend", (c) => {
-    if (i == null) return;
-    const d = c.changedTouches[0].clientX - i;
-    Math.abs(d) > 40 && n(a + (d < 0 ? 1 : -1)), i = null;
+  }), w("[data-gal-prev]", e)?.addEventListener("click", () => n(a - 1)), w("[data-gal-next]", e)?.addEventListener("click", () => n(a + 1));
+  const r = w(".slides", e);
+  let s = null;
+  r?.addEventListener("touchstart", (d) => {
+    s = d.touches[0].clientX;
+  }, { passive: !0 }), r?.addEventListener("touchend", (d) => {
+    if (s == null) return;
+    const u = d.changedTouches[0].clientX - s;
+    Math.abs(u) > 40 && n(a + (u < 0 ? 1 : -1)), s = null;
   });
 });
