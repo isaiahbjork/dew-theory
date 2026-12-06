@@ -24,6 +24,7 @@
           {{ h | json }}: {
             "handle": {{ h | json }},
             "title": {{ p.title | default: h | json }},
+            "image": {% if p.featured_image %}{{ p.featured_image | image_url: width: 192 | json }}{% else %}""{% endif %},
             "price": {{ p.price | divided_by: 100.0 | default: 0 }},
             "variantId": {{ p.selected_or_first_available_variant.id | default: 0 }},
             "tagline": {{ p.metafields.dew.tagline.value | default: '' | json }},
