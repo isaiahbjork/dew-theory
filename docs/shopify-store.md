@@ -13,7 +13,7 @@ What's in this folder:
 ## 1. Create a development store
 1. Partner dashboard → **Stores** → **Add store** → **Create development store**.
 2. Purpose: "Create a store to test and build". Name it, for example, `dew-theory-demo`. Pick the latest developer preview only if you need it.
-3. Open the store admin. Dev stores are password-protected, which is fine for a portfolio. Share the storefront password with clients, or turn the password off under Online Store → Preferences once the store is on a plan.
+3. Open the store admin. Development stores are password-protected until a plan is chosen. Share the storefront password, or turn the password off under Online Store → Preferences once the store is on a plan.
 
 ## 2. Define the metafields, before importing the CSV
 Settings → **Custom data** → **Products** → **Add definition**. Use namespace `dew` and these keys and types:

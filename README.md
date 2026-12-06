@@ -5,6 +5,7 @@ A hand-written Shopify Online Store 2.0 theme and storefront for a fragrance-fre
 ![The transparent face-scan hero with its concern labels, texture-on-hover product cards, and the routine cross-fading to each step's texture](docs/scroll.gif)
 
 **Live site:** https://isaiahbjork.github.io/dew-theory/
+
 **Live Shopify store:** https://dew-theory-demo.myshopify.com (password: raycke) · test payments: card number 1, any future expiry, any CVC
 
 ## What's inside
@@ -12,9 +13,9 @@ A hand-written Shopify Online Store 2.0 theme and storefront for a fragrance-fre
 - **A face-scan hero.** A short clip of a woman turning into a face scan was keyed out frame by frame and ships as a transparent video over the page: VP9-alpha WebM for Chrome and Firefox and HEVC-alpha MP4 for Safari, with 1280 px versions on wide screens. An alpha WebP poster is the LCP. A scan line and four concern labels (dullness, tightness, redness, breakouts) sit on her face and link into the shop, and a product card names the serum she's wearing.
 - **Rounded, tinted photography.** Every product is shot on paper tinted to its formula. Cards cross-fade to the formula's texture on hover, and the routine photo cross-fades to each step's texture as it scrolls.
 - **A quiz that auto-advances.** Six single-choice questions with a photo each: tapping an answer moves on. The result lists morning, then night, and prices it as The Routine set when that's cheaper ($124 rather than $146).
-- **A product page that sells quietly.** A slim buy box with sizes and subscribe-and-save through selling plans, a texture band in the product's tint, doses, how to use, an FAQ, and a sticky add bar that hides at the footer.
+- **The product page.** A slim buy box with sizes and subscribe-and-save through selling plans, a texture band in the product's tint, doses, how to use, an FAQ, and a sticky add bar that hides at the footer.
 - **Upsells where they fit.** "Usually bought together" is a real set at a real price. A post-add sheet offers one relevant add-on. The bag has tiered rewards (free shipping at $60, a gift at $90, 15% off at $150) with a gap filler and an automatic gift line. Removing an item offers the trial kit, and an exit offer appears on desktop only, once per session.
-- **A drawer that behaves.** While the bag, menu or a sheet is open, the page behind is locked: Lenis stops, the scrollbar's width is padded back so nothing shifts, the drawer body scrolls on its own with `overscroll-behavior: contain`, and the scroll position is restored on close (`site/src/js/ui.js`).
+- **Scroll lock.** While the bag, menu or a sheet is open, the page behind is locked: Lenis stops, the scrollbar's width is padded back so nothing shifts, the drawer body scrolls on its own with `overscroll-behavior: contain`, and the scroll position is restored on close (`site/src/js/ui.js`).
 
 ## Screens
 
@@ -34,6 +35,7 @@ A hand-written Shopify Online Store 2.0 theme and storefront for a fragrance-fre
 | `theme/` | The Shopify theme: section groups, JSON templates, sections with schema blocks, `dew.*` product metafields, selling plans, `model_viewer_tag` for uploaded 3D models, and an AJAX cart drawer |
 | `site/` | The same storefront as a static Vite build with a localStorage cart, deployed to GitHub Pages. `site/src/js/offers.js` drives the upsells for both builds |
 | `site/tools/` | Theme assembly, the product CSV export, the hero label retouch, and end-to-end checks (live pages, accessibility, the money paths, upsells, exit intent) |
+| `tools/` | Store setup over the Admin API (`shopify_setup.py`) and the `gh-pages` deploy |
 | `docs/shopify-store.md` | How the live store is set up |
 
 ## Stack
@@ -75,3 +77,5 @@ On a store: `shopify theme dev --path theme --store <store>`. `tools/shopify_set
 ## Credits
 
 All 26 photos, and the hero clip, were generated in Google Flow from one shared style prompt. General Sans and Erode are from Fontshare (ITF Free Font License). See [CREDITS.md](CREDITS.md).
+
+Designed and built by [Isaiah Bjorklund](https://isaiahbjork.com).

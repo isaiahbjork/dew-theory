@@ -653,7 +653,7 @@ dialog.modal { position: fixed; }
 .addon .btn:hover, .offer__kit .btn:hover { background: var(--cocoa); color: var(--milk); }
 
 /* =====================================================================
-   Redesign layer (round 2): photography-led, grotesk type, tinted paper.
+   Photography-led layer: grotesk type, tinted paper.
    ===================================================================== */
 /* header + wordmark (set like the print on the packs) */
 .wordmark { font: 500 25px/1 var(--sans); letter-spacing: -.045em; text-transform: lowercase; }
@@ -839,7 +839,7 @@ dialog.modal { position: fixed; }
 .tile-quiz__copy span:last-child { font-weight: 500; text-decoration: underline; text-underline-offset: 5px; }
 @media (max-width: 599px) { .tile-quiz { grid-template-columns: 1fr; } .tile-quiz img { aspect-ratio: 3 / 2; } }
 
-/* ---------- round 2: editorial band, holiday, chemist, mobile and contrast ---------- */
+/* ---------- editorial band, holiday, chemist, mobile and contrast ---------- */
 :root { --ink-2: #4A4541; }
 .display em, .h1 em, .h2 em, .feature__h em { color: var(--dew-deep); }
 .feature { display: grid; grid-template-columns: 1fr 1fr; background: var(--t-mist); }
@@ -873,7 +873,7 @@ dialog.modal { position: fixed; }
   .slides { aspect-ratio: 1 / 1; }
 }
 .btn[disabled]:not(.is-done) { opacity: .4; }
-/* PDP round 2: one pairing box, quieter chips, study note */
+/* PDP: one pairing box, quieter chips, study note */
 .pairing { display: grid; border: 1px solid var(--line-2); border-radius: var(--r-lg); }
 .pairing:not(:has(> :not([hidden]))) { display: none; }
 .pairing > .fbt { border: 0; border-radius: 0; }
@@ -908,7 +908,7 @@ dialog.modal { position: fixed; }
 .btn[aria-disabled="true"], .card__add[aria-disabled="true"] { opacity: .6; cursor: progress; }
 
 /* =====================================================================
-   Round 4: cut-out hero, colour bands, nine sections
+   Cut-out hero, colour bands, nine sections
    ===================================================================== */
 .stars { display: inline-flex; color: var(--ink); }
 .stars svg { display: block; }
@@ -1267,7 +1267,6 @@ dialog.modal { position: fixed; }
   .gift label { font-size: 13px; }
 }
 
-/* ---------- round 4, judge fixes ---------- */
 /* phone menu: the range, the quiz, help */
 .nav__more { display: none; }
 @media (max-width: 899px) {
